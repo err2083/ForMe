@@ -183,6 +183,16 @@ double r2 = (double) a / b;   // 2.5
 
 - 음수 나머지: `-7 % 3 == -1` → `Math.floorMod(-7, 3)` = 2.
 
+### 올림: `Math.ceil(int / int)` 은 올림이 안 된다
+
+```java
+Math.ceil(7 / 3)            // X  7/3 이 이미 2 → 2.0
+Math.ceil((double) 7 / 3)   // O  3.0
+(7 + 3 - 1) / 3             // O  3  ← 정수 올림 공식 (추천)
+```
+
+- 출처: 주차 요금 계산 (92341) 오답노트.
+
 ## 13. String 비교 / 수정
 
 - `s1 == s2` X → `s1.equals(s2)`.
@@ -203,6 +213,24 @@ double r2 = (double) a / b;   // 2.5
 - 여러 테스트 케이스가 같은 JVM 에서 돌면
   **static 필드 값이 이전 케이스에서 남을 수 있음**.
 - 인스턴스 필드를 쓰거나, solution() 첫 줄에서 초기화.
+
+## 15-1. Java 버전 함정 (inner class enum, toList)
+
+```java
+class Solution {
+    class Item {                       // static 아닌 inner class
+        enum Type {A, B}               // X Java 15 이하 컴파일 에러
+    }
+    static class Item2 {               // O static nested class
+        enum Type {A, B}
+    }
+}
+```
+
+- 헬퍼 클래스는 **`static class`** 로.
+- `stream().toList()` 는 Java 16+ → 버전 모르면 `.collect(Collectors.toList())`.
+- 정렬된 키가 필요하면 stream 정렬 대신 `TreeMap`.
+- 출처: 주차 요금 계산 (92341) 오답노트.
 
 ## 16. 빈 컬렉션 접근
 
