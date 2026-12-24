@@ -47,7 +47,7 @@
   .page-break { break-before: page; }
   .doc-title { font-size: 18pt; font-weight: 700; margin: 0 0 4px; }
   .doc-sub { color: var(--gray); margin: 0 0 6px; }
-  .proj { break-inside: auto; margin-top: 16px; padding-top: 10px; border-top: 2px solid var(--blue); }
+  .proj { line-height: 1.45; break-inside: auto; margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--blue); }
   .proj:first-of-type { margin-top: 8px; }
   .proj-head { display: flex; justify-content: space-between; align-items: baseline; break-after: avoid; }
   .proj-head .title { font-size: 12pt; font-weight: 700; }
@@ -98,6 +98,7 @@
 <div class="sub">그룹웨어 서비스 백엔드 개발·운영 (Java·Spring → Python·FastAPI)</div>
 <table class="tl">
   <tr><td class="d">2026. 7 ~ 현재</td><td class="t">그룹웨어 AI 에이전트 운영</td><td>외주 POC를 오픈 시점부터 인수해 운영·성능 개선, 업무 자동화(ai-automation) 실행 구조 재설계·구현</td></tr>
+  <tr><td class="d">2026. 11</td><td class="t">보안취약점 대응 TF</td><td>긴급 구성된 TF에 한 달간 차출, 그룹웨어 서버·PC 메신저의 인증·권한·회사 간 데이터 격리 취약점 조치</td></tr>
   <tr><td class="d">2025. 6 ~ 2026. 6</td><td class="t">3.0 → 4.0 데이터 마이그레이션</td><td>Airflow 이관 파이프라인·첨부 이관 주 개발, 공유형(멀티테넌트) 약 20만 명 · 단독형(고객 전용) 2곳 이관 주도</td></tr>
   <tr><td class="d">2024. 7 ~ 2025. 6</td><td class="t">메일 스토어 신규 구축</td><td>C 기반 스토어를 Java·Spring으로 재구축, SQLite 커넥션·트랜잭션 구조와 append 수신 개발</td></tr>
   <tr><td class="d">2023. 11 ~ 2024. 6</td><td class="t">대형 고객사 성능 안정화</td><td>1만 명 고객사 부하 테스트·개선·장애 대응 단독 진행, 쿼리·캐시·구조 개선</td></tr>
@@ -130,7 +131,7 @@
   <div class="proj-head"><div class="title">그룹웨어 AI 에이전트 운영 · 성능 개선</div><div class="date">2026. 7 ~ 현재</div></div>
   <dl class="meta">
     <dt>개요</dt><dd>메일·결재·캘린더·메신저를 도구로 호출하는 LangGraph ReAct 에이전트 서비스. 외주사가 만든 POC를 오픈 시점부터 인수</dd>
-    <dt>역할·범위</dt><dd>AI 팀 5명. agent 개발은 본인과 외주 2명, 운영은 본인 담당. ai-automation(예약·수동 업무 자동화 실행 서비스)은 실행 구조 재설계·구현 담당(서비스 오픈 전)</dd>
+    <dt>역할·범위</dt><dd>AI 팀 5명. agent 개발은 본인과 외주 2명, 운영은 본인 담당. ai-automation(예약·수동 업무 자동화 실행 서비스)은 실행 구조 재설계·구현 담당(정식 오픈해 운영 중). MCP 도구는 에이전트 쪽 연동 담당(서버는 타 팀 개발)</dd>
     <dt>기술</dt><dd>Python, FastAPI, LangGraph, OpenAI / Anthropic / Gemini, PostgreSQL, Redis, RabbitMQ, Kubernetes (KEDA)</dd>
   </dl>
 
@@ -139,31 +140,52 @@
     <li>문제: 부하 테스트 시작 약 6분 만에 PostgreSQL이 모든 파드의 커넥션을 끊음. checkpoint_blobs가 27GB까지 늘어 디스크가 가득 찼고, DBA가 현재 구조로는 운영할 수 없다고 반려</li>
     <li>원인: 요청마다 체크포인트를 새로 쓰고 끝나면 바로 삭제하는 구조. 단계마다 대화 전체를 다시 저장해 턴당 102MiB가 쌓였고, 첨부 base64까지 체크포인트에 실림</li>
     <li>1차로 종료 시점에 1회만 저장하도록 바꿔 턴당 102MiB → 18.5MiB로 줄였으나, 쓰고 지우는 구조가 남아 DB가 다시 멈춤</li>
-    <li>2차로 일반 요청은 프로세스 메모리에만 두고, 승인 대기로 멈춘 요청만 PostgreSQL에 저장해 다른 파드에서 재개하도록 변경. 파드 종료 시 graceful shutdown(최대 120초)으로 진행 중인 요청을 마저 처리</li>
+    <li>2차로 일반 요청은 프로세스 메모리에만 두고, 승인 대기로 멈춘 요청만 PostgreSQL에 저장해 다른 파드에서 재개하도록 변경. 파드 종료 시 graceful shutdown으로 진행 중인 요청을 마저 처리</li>
   </ul>
-  <div class="result"><span class="lab">결과</span>부하 중 DB 커넥션 끊김 해소: 개선 후 <span class="num">3,000VU</span> 부하에서 DB 오류 <span class="num">0건</span>. 일반 요청의 체크포인트 DB 작업 7건 → 0건(승인 대기 요청만 저장)</div>
+  <div class="result"><span class="lab">결과</span>개선 후 <span class="num">3,000VU</span> 부하에서 DB 오류 <span class="num">0건</span>. 일반 요청의 체크포인트 DB 작업 7건 → 0건(승인 대기만 저장)</div>
 
   <h3>부하 테스트로 계층별 병목 확인</h3>
   <ul>
     <li>agent만 보던 측정을 진입점(stream)까지 넓혀 게이트웨이(2파드) 포화를 확인하고, stream → agent 직접 연결로 게이트웨이 병목 제거: 응답 헤더 <span class="num">3.2초 → 22ms</span>, 5xx <span class="num">14.1% → 0%</span></li>
   </ul>
 
-  <h3>ai-file(첨부 파싱·지식 색인) 메모리 개선</h3>
+  <h3>메신저·전자결재 MCP 연동 및 품질 튜닝 <span class="tag">2026. 9 ~ 10</span></h3>
   <ul>
-    <li>부하 테스트 중 발생한 OOM의 원인(glibc mmap 임계값, MuPDF store)을 찾아 메모리 <span class="num">989MB → 280MB</span></li>
-    <li>PPTX 읽기 요청에서 지연의 89%를 차지하던 불필요한 재압축을 제거해 1.8~3.5초 → 중앙값 약 1초</li>
+    <li>메신저(9월)·전자결재(10월) MCP 도구를 에이전트에 연동해 채팅에서 대화 조회·요약, 결재 문서 조회·승인·반려 지원</li>
+    <li>QA 결과와 운영 로그의 실패 사례를 분석해 도구 선택, 프롬프트, 승인 흐름을 튜닝</li>
   </ul>
 
-  <h3>ai-automation 실행 구조 재설계·구현</h3>
+  <h3>ai-automation 실행 구조 재설계·구현 <span class="tag">2026. 10</span></h3>
   <ul>
     <li>DB 테이블을 큐로, PG NOTIFY를 신호로 쓰던 구조를 RabbitMQ 중심으로 재설계·구현. 기존 구조는 지연 재시도·TTL·DLQ를 앱 코드로 다시 만들고 있었고 대기량을 관측할 수 없었음</li>
     <li>start / continue 큐와 DLQ, DB 커밋 후 발행, 같은 요청 재호출에도 안전한 멱등 처리, 세대 번호로 늦게 도착한 메시지 차단</li>
     <li>Redis 전역 슬롯과 회사 단위 라운드로빈으로 동시 실행 상한과 회사 간 공정성 관리</li>
   </ul>
+
+  <h3>첨부 부하 후 메모리가 내려오지 않던 문제 해결 <span class="tag">2026. 12</span></h3>
+  <ul>
+    <li>문제: 첨부 부하가 끝나도 agent 서버 메모리가 내려오지 않고, 이어진 부하에서 한도 4GiB를 넘어 OOM 발생</li>
+    <li>원인: 객체 참조를 추적해 두 곳을 확인. ① 이벤트 루프의 소켓 콜백·취소된 타이머가 끝난 요청의 상태를 최대 10분 보관 ② httpx 순환 참조가 호출당 수십 MB인 LLM 요청 본문을 GC 전까지 보관</li>
+    <li>해결: 요청 컨텍스트를 붙잡지 않는 이벤트 루프 적용, LLM 요청 본문은 64KiB씩 나눠 보내고 응답 후 참조 해제</li>
+  </ul>
+  <div class="result"><span class="lab">결과</span>개발 환경 첨부 부하 1회 후 메모리 증가 <span class="num">1.04GB → 0.02GB</span>(요청 본문 처리 적용 전후), 반복해도 누적 없음. 운영 배포</div>
+</section>
+
+<!-- 1-2. 보안 TF -->
+<section class="proj">
+  <div class="proj-head"><div class="title">그룹웨어 보안취약점 대응 TF</div><div class="date">2026. 11</div></div>
+  <dl class="meta">
+    <dt>역할·범위</dt><dd>긴급 구성된 TF에 한 달간 차출되어 그룹웨어 서버와 PC 메신저의 취약점 조치</dd>
+    <dt>기술</dt><dd>Java, Spring, Electron</dd>
+  </dl>
+  <ul>
+    <li>API 인증·권한 검사와 회사 간 데이터 격리, 입력값 검증을 보강하고 회귀 방지 테스트 작성</li>
+    <li>메신저 로그인을 서버가 발급하는 1회용 토큰 방식으로 전환(서버와 PC 메신저 함께 수정)</li>
+  </ul>
 </section>
 
 <!-- 2. 마이그레이션 -->
-<section class="proj">
+<section class="proj" style="break-before: page">
   <div class="proj-head"><div class="title">그룹웨어 3.0 → 4.0 데이터 마이그레이션</div><div class="date">2025. 6 ~ 2026. 6</div></div>
   <dl class="meta">
     <dt>개요</dt><dd>VM 기반 모놀리식(3.0)의 DB·첨부·메일 데이터를 Kubernetes 기반 차세대(4.0, DB + GCS)로 옮기는 Airflow 파이프라인</dd>

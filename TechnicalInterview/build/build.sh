@@ -6,9 +6,9 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$(dirname "$HERE")"                       # 결과물은 TechnicalInterview/ 에 저장
-KEY="$OUT/2026-11-17-포트폴리오-v6.key"
-PPDF="$OUT/2026-11-17-포트폴리오-v6-미리보기.pdf"
-RPDF="$OUT/2026-11-09-이력서.pdf"
+KEY="$OUT/2026-12-24-포트폴리오-v7.key"
+PPDF="$OUT/포트폴리오_변재혁.pdf"
+RPDF="$OUT/이력서_변재혁.pdf"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 WHAT="${1:-all}"
 
