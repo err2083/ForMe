@@ -4,7 +4,7 @@
 
 | 파일 | 역할 |
 |---|---|
-| `build_portfolio.py` | 포트폴리오 원본. python-pptx 로 24장 PPTX 생성 (1920×1080, 흰 배경 + 파란 포인트, Helvetica Neue) |
+| `build_portfolio.py` | 포트폴리오 원본. python-pptx 로 23장 PPTX 생성 (1920×1080, 흰 배경 + 파란 포인트, Helvetica Neue) |
 | `resume.html` | 이력서 원본. A4, 헤드리스 Chrome 으로 PDF 인쇄 |
 | `build.sh` | 위 둘을 빌드해 `TechnicalInterview/` 에 결과 저장 |
 
@@ -24,4 +24,4 @@
 - 문구 수정은 `build_portfolio.py` 의 슬라이드별 텍스트, `resume.html` 본문을 고친 뒤 `./build.sh` 실행.
 - 포트폴리오 텍스트 표기: `**굵게**`, 목록 항목 앞 `H:` 는 소제목.
 - 고친 뒤 `pdftotext <pdf> - | grep <단어>` 로 결과 PDF 에 반영됐는지 확인.
-- 이력서와 포트폴리오는 같은 사실·표현을 쓴다 (기술 목록, 수치, "모든 고객사 반영" 등). 한쪽만 고치지 말 것.
+- 이력서와 포트폴리오는 같은 사실·표현을 쓴다 (기술 목록, 수치, "모든 VPC 고객사 반영" 등). 한쪽만 고치지 말 것.

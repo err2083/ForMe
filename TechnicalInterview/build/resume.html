@@ -97,7 +97,7 @@
 </div>
 <div class="sub">그룹웨어 서비스 백엔드 개발·운영 (Java·Spring → Python·FastAPI)</div>
 <table class="tl">
-  <tr><td class="d">2026. 7 ~ 현재</td><td class="t">그룹웨어 AI 에이전트 운영</td><td>외주 POC를 오픈 시점부터 인수해 운영·성능 개선, 업무 자동화(ai-automation) 실행 구조 재설계·구현</td></tr>
+  <tr><td class="d">2026. 7 ~ 현재</td><td class="t">그룹웨어 AI 에이전트 운영</td><td>외주 POC를 오픈 시점부터 인수해 운영·성능 개선, 업무 자동화(ai-automation) 실행 구조 설계·구현</td></tr>
   <tr><td class="d">2026. 11</td><td class="t">보안취약점 대응 TF</td><td>긴급 구성된 TF에 한 달간 차출, 그룹웨어 서버·PC 메신저의 인증·권한·회사 간 데이터 격리 취약점 조치</td></tr>
   <tr><td class="d">2025. 6 ~ 2026. 6</td><td class="t">3.0 → 4.0 데이터 마이그레이션</td><td>Airflow 이관 파이프라인·첨부 이관 주 개발, 공유형(멀티테넌트) 약 20만 명 · 단독형(고객 전용) 2곳 이관 주도</td></tr>
   <tr><td class="d">2024. 7 ~ 2025. 6</td><td class="t">메일 스토어 신규 구축</td><td>C 기반 스토어를 Java·Spring으로 재구축, SQLite 커넥션·트랜잭션 구조와 append 수신 개발</td></tr>
@@ -131,7 +131,7 @@
   <div class="proj-head"><div class="title">그룹웨어 AI 에이전트 운영 · 성능 개선</div><div class="date">2026. 7 ~ 현재</div></div>
   <dl class="meta">
     <dt>개요</dt><dd>메일·결재·캘린더·메신저를 도구로 호출하는 LangGraph ReAct 에이전트 서비스. 외주사가 만든 POC를 오픈 시점부터 인수</dd>
-    <dt>역할·범위</dt><dd>AI 팀 5명. agent 개발은 본인과 외주 2명, 운영은 본인 담당. ai-automation(예약·수동 업무 자동화 실행 서비스)은 실행 구조 재설계·구현 담당(정식 오픈해 운영 중). MCP 도구는 에이전트 쪽 연동 담당(서버는 타 팀 개발)</dd>
+    <dt>역할·범위</dt><dd>AI 팀 5명. agent 개발은 본인과 외주 2명, 운영은 본인 담당. ai-automation(예약·수동 업무 자동화 실행 서비스)은 실행 구조 설계·구현 담당(정식 오픈해 운영 중). MCP 도구는 에이전트 쪽 연동 담당(서버는 타 팀 개발)</dd>
     <dt>기술</dt><dd>Python, FastAPI, LangGraph, OpenAI / Anthropic / Gemini, PostgreSQL, Redis, RabbitMQ, Kubernetes (KEDA)</dd>
   </dl>
 
@@ -146,7 +146,7 @@
 
   <h3>부하 테스트로 계층별 병목 확인</h3>
   <ul>
-    <li>agent만 보던 측정을 진입점(stream)까지 넓혀 게이트웨이(2파드) 포화를 확인하고, stream → agent 직접 연결로 게이트웨이 병목 제거: 응답 헤더 <span class="num">3.2초 → 22ms</span>, 5xx <span class="num">14.1% → 0%</span></li>
+    <li>agent만 보던 측정을 진입점(stream)까지 넓혀 게이트웨이(2파드) 포화를 확인하고, stream → agent 직접 연결로 게이트웨이 병목 제거</li>
   </ul>
 
   <h3>메신저·전자결재 MCP 연동 및 품질 튜닝 <span class="tag">2026. 9 ~ 10</span></h3>
@@ -155,11 +155,11 @@
     <li>QA 결과와 운영 로그의 실패 사례를 분석해 도구 선택, 프롬프트, 승인 흐름을 튜닝</li>
   </ul>
 
-  <h3>ai-automation 실행 구조 재설계·구현 <span class="tag">2026. 10</span></h3>
+  <h3>ai-automation 실행 구조 설계·구현 <span class="tag">2026. 10</span></h3>
   <ul>
-    <li>DB 테이블을 큐로, PG NOTIFY를 신호로 쓰던 구조를 RabbitMQ 중심으로 재설계·구현. 기존 구조는 지연 재시도·TTL·DLQ를 앱 코드로 다시 만들고 있었고 대기량을 관측할 수 없었음</li>
-    <li>start / continue 큐와 DLQ, DB 커밋 후 발행, 같은 요청 재호출에도 안전한 멱등 처리, 세대 번호로 늦게 도착한 메시지 차단</li>
-    <li>Redis 전역 슬롯과 회사 단위 라운드로빈으로 동시 실행 상한과 회사 간 공정성 관리</li>
+    <li>사용자가 정한 시간에 에이전트가 업무를 실행하는 서비스로, 9시처럼 특정 시각에 실행이 몰림. RabbitMQ 중심으로 실행 흐름 설계</li>
+    <li>10분마다 다음 10분 안의 예약 건수를 지표로 남겨 KEDA가 에이전트 실행 파드를 미리 증설</li>
+    <li>Redis 전역 슬롯으로 동시 실행 수를 제한(상한은 실행 파드 수에 비례)하고, 직접 실행한 요청은 별도 큐로 분리해 예약 실행에 밀리지 않게 처리</li>
   </ul>
 
   <h3>첨부 부하 후 메모리가 내려오지 않던 문제 해결 <span class="tag">2026. 12</span></h3>
@@ -189,7 +189,7 @@
   <div class="proj-head"><div class="title">그룹웨어 3.0 → 4.0 데이터 마이그레이션</div><div class="date">2025. 6 ~ 2026. 6</div></div>
   <dl class="meta">
     <dt>개요</dt><dd>VM 기반 모놀리식(3.0)의 DB·첨부·메일 데이터를 Kubernetes 기반 차세대(4.0, DB + GCS)로 옮기는 Airflow 파이프라인</dd>
-    <dt>역할·범위</dt><dd>공유형(여러 고객사가 함께 쓰는 클러스터): 전체 이관 플로우 리딩, Airflow 파이프라인·첨부 이관 주 개발, 결재·게시판 본문 변환 Python 구현 (서비스 쿼리 작성은 서비스 담당자 약 10명, 검증은 DBA). 단독형(고객 전용 설치): 서비스 담당자 없이 3명이 진행, 본인이 이관 주도 — 그룹웨어 서비스 이관·이관 정책과 후속 작업 자동화·경리회계와 첨부 이관</dd>
+    <dt>역할·범위</dt><dd>공유형(여러 고객사가 함께 쓰는 클러스터): Airflow 파이프라인·첨부 이관 주 개발, 결재·게시판 본문 변환 Python 구현 (서비스 쿼리 작성은 서비스 담당자 약 10명, 검증은 DBA). 단독형(고객 전용 설치): 서비스 담당자 없이 3명이 진행, 본인이 이관 주도 — 그룹웨어 서비스 이관·이관 정책과 후속 작업 자동화·경리회계와 첨부 이관</dd>
     <dt>기술</dt><dd>Apache Airflow, Python, PostgreSQL, GCS (FUSE)</dd>
   </dl>
 
@@ -212,9 +212,9 @@
   </ul>
   <div class="result"><span class="lab">결과</span>클러스터 9개 첨부 이관 완료, 미이관 <span class="num">0.2%</span>는 모두 사용하지 않는 파일이라 이관 대상에서 제외</div>
 
-  <h3>단독형 <span class="tag">2026. 1 ~ 2026. 6</span></h3>
+  <h3>단독형 <span class="tag">2026. 2 ~ 2026. 6</span></h3>
   <ul>
-    <li>단독형 고객 2곳을 4.0 단독형으로 이관. 진행 중 요구사항이 바뀜(공유형 통합 → 단독 유지), 이후 단독형은 희망 고객만 이관하는 정책으로 변경</li>
+    <li>단독형 고객 2곳을 4.0 단독형으로 이관. 진행 중 요구사항이 바뀜(공유형 통합 → 4.0 단독형 전환), 이후 단독형은 희망 고객만 이관하는 정책으로 변경</li>
     <li>고객 VPC의 worker 장비가 변환하고 중앙 master가 병합·적재하는 분산 구조와 이관 전체 흐름(선이관 → 병합 검증 → 서비스 중단 후 운영 병합)을 설계, 그룹웨어 서비스 이관(ID 채번 변경) 담당</li>
     <li>여러 고객사 DB를 한 DB로 합치며 겹치는 PK에 고객사별 offset 적용(테이블군 분류는 동료), JSON 설정 안에 숨어 있는 PK(사용자 정의 업무 앱 Works/Applet의 멤버·부서·조건값)는 Python으로 파싱·변환·검증</li>
   </ul>
@@ -251,13 +251,13 @@
   <dl class="meta">
     <dt>개요</dt><dd>직원 약 1만 명 고객사 서비스 오픈 전 안정성 확보(부문 KPI 과제). 목표는 출근 피크 기준 8,000명 / 10분(9시 출근 약 6,500명 + 여유 약 20%)</dd>
     <dt>역할·범위</dt><dd>부하 테스트·개선·장애 대응 전 과정 단독 진행: 테스트 장비 구축, 고객 환경 재현(유저 12,000 · 부서 3,000), JMeter 출근 시나리오 작성, Scouter 병목 분석. 1차 서버 개선 10건과 2차 개선 중 2건(채팅·알림 쿼리 개선, 근태 표시) 직접 처리. 기능 테스트는 품질관리팀과 협업</dd>
-    <dt>기술</dt><dd>Java, Spring, JPA, MyBatis, Ehcache (Terracotta), JMeter, Scouter</dd>
+    <dt>기술</dt><dd>Java, Spring, JPA, Ehcache (Terracotta), JMeter, Scouter</dd>
   </dl>
   <ul>
     <li>근태 표시(메신저 출근 상태 표시): 전 사원 dirty checking과 불필요한 근무그룹·연장근무·휴가 상세 계산을 제거하고, 1명 출근마다 전 직원에게 보내던 XMPP를 1분마다 변경분만 회사별 배치 발송으로, 첫 로그인 때 전 사원 근태를 XMPP로 받던 것은 API 응답으로 변경</li>
     <li>조직도: 엔티티 2차 캐시가 비면 60초 이상 걸리고 쿼리가 커넥션을 4분 넘게 점유 → 부서·부서원 전체를 회사 단위 캐시로 두고 조직 변경 이벤트 14종으로 해당 회사 키만 evict</li>
     <li>대화방: 요청당 쿼리 수백 개(N+1)인 API를 필요한 컬럼만 조회하는 Native Query로 전환</li>
-    <li>장비를 키워도 성능이 그대로인 원인이 캐시 엔트리 상한임을 확인하고, 사용자 수 구간별(300 ~ 10,000명) 캐시·힙 설정 가이드를 작성해 모든 고객사에 반영</li>
+    <li>장비를 키워도 성능이 그대로인 원인이 캐시 엔트리 상한임을 확인하고, 사용자 수 구간별(300 ~ 10,000명) 캐시·힙 설정 가이드를 작성해 모든 VPC 고객사에 반영</li>
     <li>개선 사항을 테스트 장비 → 사내 그룹웨어(회사가 VM에 구축해 쓰는 자사 그룹웨어) → 클라우드 8개 순서로 반영</li>
   </ul>
   <div class="result block">
@@ -271,7 +271,7 @@
 
   <h3>오픈 직후 매일 18시 반복된 퇴근 시간 장애 <span class="tag">2024. 6. 7 접수 → 6. 18 패치</span></h3>
   <ul>
-    <li>18시마다 메신저 서버(Openfire) 앞단 notifier의 CPU가 급증해 커넥션 풀이 가득 차고 접속 불가. 힙 덤프와 iOS·Android 패킷 비교로 원인 특정: 모바일 접속마다 주소록(roster) 요청이 1만 명 정보를 반환, 아이폰 요청의 JID 리소스 누락으로 메모리 과점유</li>
+    <li>18시마다 메신저 서버(Openfire) 앞단 notifier의 CPU가 급증해 커넥션 풀이 가득 차고 접속 불가. 힙 덤프와 notifier 로그로 원인 특정: 모바일 접속마다 주소록(roster) 요청이 1만 명 정보를 반환, 아이폰 요청의 JID 리소스 누락으로 메모리 과점유</li>
     <li>CPU·힙 증설(12 → 36 vCPU, 8G → 16G) 후에도 반복되어 notifier 인터셉터 패치로 roster 요청을 차단하고 presence는 PC 세션만 통과시키도록 변경. 아이폰 리소스 누락 근본 수정은 모바일팀에 전달</li>
   </ul>
   <div class="result"><span class="lab">결과</span>증설 후 패치 전날·다음 날 비교: GC 1분 <span class="num">180회 → 6회</span>, 18:00~18:10 openfire CPU 평균 36.6% → 7.5%, 18시 반복 장애 해소</div>
