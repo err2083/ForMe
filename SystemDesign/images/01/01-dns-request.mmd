@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant U as 사용자
+    participant D as DNS
+    participant W as 웹 서버
+    U->>D: api.example.com 의 IP는?
+    D-->>U: IP 주소
+    U->>W: 그 IP로 HTTP 요청
+    W-->>U: HTML 또는 JSON

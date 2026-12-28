@@ -1,0 +1,8 @@
+flowchart TD
+    U[사용자] -->|공인 IP| LB{{로드 밸런서}}
+    subgraph ASG[오토 스케일링 그룹]
+        W1[웹 서버 1]
+        W2[웹 서버 2]
+    end
+    LB -->|사설 IP| W1
+    LB -->|사설 IP| W2

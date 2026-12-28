@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant W as 웹 서버
+    participant C as 캐시
+    participant D as DB
+    W->>C: 상품 42 있어?
+    alt 있다 (cache hit)
+        C-->>W: 상품 42
+    else 없다 (cache miss)
+        C-->>W: 없음
+        W->>D: 상품 42 조회
+        D-->>W: 상품 42
+        W->>C: 저장 (만료 시간 포함)
+    end

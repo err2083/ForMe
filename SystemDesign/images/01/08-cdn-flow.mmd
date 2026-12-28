@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant A as 사용자 A
+    participant B as 사용자 B
+    participant C as CDN (한국)
+    participant O as 원본 서버 (미국)
+    A->>C: logo.png
+    C->>O: 없으니 가져오기
+    O-->>C: logo.png
+    C-->>A: logo.png (CDN에도 저장)
+    B->>C: logo.png
+    C-->>B: 저장해 둔 파일로 바로 응답

@@ -1,0 +1,5 @@
+flowchart TD
+    U[사용자] <-->|"업로드 / 바로 응답"| P["웹 서버<br/>(Producer)"]
+    P -->|publish| Q[["브로커 / 큐"]]
+    Q -->|consume| C1["워커 1<br/>(Consumer)"]
+    Q -->|consume| C2["워커 2<br/>(Consumer)"]
