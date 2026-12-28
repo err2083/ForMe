@@ -1,0 +1,16 @@
+%%{init: {"sequence": {"actorMargin": 20, "width": 120}}}%%
+sequenceDiagram
+    participant U as 앱
+    participant S as 오브젝트<br/>스토리지
+    participant T as 트윗 서비스
+    participant D as 트윗 DB
+    participant Q as 메시지 큐
+    U->>T: 사진 올릴 주소 요청
+    T-->>U: 임시 업로드 주소
+    U->>S: 사진 직접 업로드
+    U->>T: 글 + 사진 키
+    T->>D: 트윗 101 저장
+    D-->>T: 저장됨
+    T->>Q: 101번이 생겼다
+    T-->>U: 올렸습니다
+    Note over Q: 타임라인에 넣는 일은<br/>나중에 계속된다

@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant B as 클라이언트
+    participant S as 채팅 서버
+    B->>S: HTTP 요청 (Upgrade: websocket)
+    S-->>B: 101 Switching Protocols
+    Note over B,S: 이 연결을 계속 쓴다
+    S->>B: "안녕"
+    B->>S: "반가워"
+    S->>B: "점심 먹었어?"

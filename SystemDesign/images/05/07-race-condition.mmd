@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant A as 제한기 A
+    participant R as Redis
+    participant B as 제한기 B
+    Note over A,B: 한도 5, 현재 카운터 4
+    A->>R: GET
+    R-->>A: 4
+    B->>R: GET
+    R-->>B: 4
+    Note over A,B: 둘 다 "한 건 남았다"고 판단
+    A->>R: INCR
+    R-->>A: 5
+    B->>R: INCR
+    R-->>B: 6
+    Note over A,B: 둘 다 통과 → 한도 초과

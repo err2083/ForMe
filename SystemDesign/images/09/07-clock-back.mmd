@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant C as 서버 시계
+    participant G as ID 생성기
+    C->>G: 1000ms
+    Note over G: 일련번호 0으로 발급
+    Note over C: 시각 보정으로<br/>5ms 뒤로 이동
+    C->>G: 995ms
+    Note over G: 995 < 1000 이므로 거부
+    C->>G: 1000ms (다시 옴)
+    Note over G: 일련번호 1로 발급<br/>중복 없음

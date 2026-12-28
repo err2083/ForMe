@@ -1,0 +1,7 @@
+flowchart TD
+    W["사용자 A<br/>region = USA 쓰기"] --> N1[("N1<br/>korea → USA")]
+    N1 x--x|네트워크 단절| N2[("N2<br/>아직 korea")]
+    R["사용자 B<br/>region 읽기"] --> N2
+    N2 --> Q{"N2는 어떻게<br/>답할까?"}
+    Q -->|C 선택| C["오류를 돌려준다<br/>틀린 값은 안 준다"]
+    Q -->|A 선택| A["korea를 돌려준다<br/>옛 값일 수 있다"]

@@ -1,0 +1,15 @@
+%%{init: {"sequence": {"actorMargin": 15, "width": 120}}}%%
+sequenceDiagram
+    participant B as 브라우저
+    participant S as SSP
+    participant X as 익스체인지
+    participant D as DSP들
+    B->>S: ① 광고 요청
+    S->>X: ② 경매 요청
+    X->>D: ③ 입찰 요청
+    D-->>X: ④ 입찰 / 안 삼
+    Note over X: ⑤ 낙찰자 결정<br/>늦은 답은 제외
+    X-->>S: ⑥ 광고 코드
+    S-->>B: 광고 코드
+    Note over B: ⑦ CDN에서<br/>이미지, 영상 받기
+    B->>D: ⑧ "노출됐음" 로그

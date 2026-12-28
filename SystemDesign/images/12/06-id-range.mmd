@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant A as 웹 서버 A
+    participant C as 번호 관리 DB
+    participant B as 웹 서버 B
+    A->>C: 번호 구간 주세요
+    C-->>A: 1 ~ 1000
+    B->>C: 번호 구간 주세요
+    C-->>B: 1001 ~ 2000
+    Note over A: 1, 2, 3 …<br/>묻지 않고 사용
+    Note over B: 1001, 1002 …<br/>묻지 않고 사용

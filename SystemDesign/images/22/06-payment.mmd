@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant U as 사용자
+    participant T as 예매 서버<br/>+ DB
+    participant P as 결제 업체
+    U->>T: 결제 시작
+    Note over T: DB: 비어 있으면<br/>결제 중으로 변경
+    T->>P: 결제 생성 (멱등 키)
+    P-->>T: 결제 정보
+    T-->>U: 결제 화면 열기
+    U->>P: 카드 정보 입력
+    P->>T: 결과 알림 (웹훅)
+    Note over T: DB: 판매됨으로 변경
+    T-->>U: 예매 완료

@@ -1,0 +1,13 @@
+%%{init: {"sequence": {"actorMargin": 60, "width": 150}}}%%
+sequenceDiagram
+    participant P as 플레이어
+    participant C as CDN
+    P->>C: 재생 목록 주세요
+    C-->>P: 1080p, 720p, 360p<br/>조각 주소들
+    P->>C: 조각 1 (720p)
+    C-->>P: 조각 1
+    Note over P: 바로 재생 시작
+    Note over P,C: 네트워크가 느려짐
+    P->>C: 조각 2 (360p)
+    C-->>P: 조각 2
+    Note over P: 끊기지 않고<br/>화질만 낮아짐

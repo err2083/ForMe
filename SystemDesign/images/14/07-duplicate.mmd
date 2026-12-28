@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant Q as 큐
+    participant A as 워커 A
+    participant B as 워커 B
+    participant P as APNs
+    Q->>A: 알림 42
+    A->>P: 전송
+    P-->>A: 200 접수
+    Note over A: "보냄"을 기록하기<br/>직전에 죽음
+    Q->>B: 알림 42 (다시 전달)
+    Note over B: 기록이 없으니<br/>안 보낸 것으로 보인다
+    B->>P: 또 전송

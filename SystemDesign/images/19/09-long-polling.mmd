@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant C as 클라이언트
+    participant N as 알림 서버
+    participant A as API 서버
+    C->>N: 바뀌면 알려 줘 (커서 100)
+    Note over N: 답하지 않고 기다림
+    Note over N: 파일이 바뀜
+    N-->>C: 바뀐 게 있음
+    C->>A: 100번 다음 변경은?
+    A-->>C: 101, 102번 변경
+    Note over C: 커서를 102로 저장
+    C->>N: 바뀌면 알려 줘 (커서 102)

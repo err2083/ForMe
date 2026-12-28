@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant A as DB 1 (홀수)
+    participant W as 앱 서버
+    participant B as DB 2 (짝수)
+    W->>A: ID 주세요
+    A-->>W: 1
+    W->>A: ID 주세요
+    A-->>W: 3
+    W->>A: ID 주세요
+    A-->>W: 5
+    W->>B: ID 주세요
+    B-->>W: 2
+    Note over A,B: 가장 나중에 받은 ID가 2<br/>겹치지는 않지만 시간순이 아니다

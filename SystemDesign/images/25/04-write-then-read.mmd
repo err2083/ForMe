@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant A as A의 요청
+    participant D as Cassandra
+    participant B as B의 요청
+    A->>D: 1. 내 좋아요 저장 (QUORUM)
+    D-->>A: 저장 완료
+    B->>D: 1. 내 좋아요 저장 (QUORUM)
+    D-->>B: 저장 완료
+    A->>D: 2. B의 좋아요 읽기 (QUORUM)
+    D-->>A: 있음
+    B->>D: 2. A의 좋아요 읽기 (QUORUM)
+    D-->>B: 있음
+    Note over A,B: 둘 다 발견할 수는 있어도<br/>둘 다 놓치지는 않는다

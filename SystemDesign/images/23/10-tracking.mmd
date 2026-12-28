@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant D as 기사 앱
+    participant L as 위치 서비스
+    participant P as 실시간<br/>전송 서버
+    participant R as 승객 앱
+    R->>P: 연결 (내 호출 번호)
+    loop 이동하는 동안
+        D->>L: 현재 위치
+        L->>P: 호출 1001의 새 위치
+        P-->>R: 지도에 표시할 위치
+    end

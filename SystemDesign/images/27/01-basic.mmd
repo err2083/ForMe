@@ -1,0 +1,4 @@
+flowchart TD
+    A["A의 앱"] <-->|"WebSocket"| S["채팅 서버 한 대"]
+    B["B의 앱"] <-->|"WebSocket"| S
+    S <--> D[("DB<br/>방, 사용자, 메시지")]

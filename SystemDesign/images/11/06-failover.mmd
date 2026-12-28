@@ -1,0 +1,6 @@
+flowchart TD
+    L["로컬 DNS"] -->|"api 주소는?"| G{{GSLB}}
+    G -->|"DC 2의 IP로 답함"| L
+    G -.->|"상태 확인: 실패"| D1["DC 1<br/>장애"]
+    G -.->|"상태 확인: 정상"| D2["DC 2"]
+    style D1 fill:#fdd,stroke:#c33

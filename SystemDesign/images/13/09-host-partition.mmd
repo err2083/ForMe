@@ -1,0 +1,12 @@
+flowchart TD
+    L["추출한 URL"] --> H["호스트 이름을 해시"]
+    H -->|"a.com"| N1
+    H -->|"b.com"| N2
+    subgraph N1["크롤러 서버 1"]
+        F1[["프런티어"]] --> W1["워커들"]
+    end
+    subgraph N2["크롤러 서버 2"]
+        F2[["프런티어"]] --> W2["워커들"]
+    end
+    W1 --> A["a.com"]
+    W2 --> B["b.com"]

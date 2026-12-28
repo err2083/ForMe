@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant A as 사용자 A
+    participant R as Redis
+    participant B as 사용자 B
+    A->>R: A12 선점 (5분)
+    Note over A: 4분 59초에<br/>결제 버튼 클릭
+    Note over R: 5분이 지나 선점이 풀림
+    B->>R: A12 선점
+    R-->>B: 성공
+    Note over A: 결제 완료
+    Note over B: 결제 완료
+    Note over A,B: 한 좌석에 두 명이 결제

@@ -1,0 +1,12 @@
+flowchart TD
+    subgraph A["답글을 트윗 안에 넣으면"]
+        A1["트윗 101<br/>본문<br/>답글 1, 답글 2 ...<br/>계속 커진다"]
+    end
+    subgraph B["따로 저장하면"]
+        B1["트윗 101<br/>본문만"]
+        B2["답글 201<br/>tweet_id = 101"]
+        B3["답글 202<br/>tweet_id = 101"]
+        B2 -->|"ID로 가리킨다"| B1
+        B3 -->|"ID로 가리킨다"| B1
+    end
+    A ~~~ B

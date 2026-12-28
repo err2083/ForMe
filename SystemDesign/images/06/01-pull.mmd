@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant A as 앱
+    participant S as 키-값 저장소
+    loop 정해 둔 간격마다
+        A->>S: 바뀐 설정 있어?
+        S-->>A: 없음
+    end
+    Note over S: 운영자가 한도를<br/>100 → 50으로 변경
+    A->>S: 바뀐 설정 있어?
+    S-->>A: 한도 = 50
+    Note over A: 다음 질문 때<br/>비로소 알게 된다

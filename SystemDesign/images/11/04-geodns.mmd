@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant A as 미국 사용자
+    participant D as GeoDNS
+    participant K as 한국 사용자
+    A->>D: constsite.com 주소는?
+    D-->>A: 192.0.2.10 (미국 엣지)
+    K->>D: constsite.com 주소는?
+    D-->>K: 198.51.100.20 (한국 엣지)

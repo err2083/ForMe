@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant A as 사용자 A
+    participant T as 좌석 서비스<br/>+ Redis
+    participant B as 사용자 B
+    A->>T: A12 선택
+    Note over T: 키가 없다<br/>→ 저장 (5분)
+    T-->>A: 5분 안에 결제하세요
+    B->>T: A12 선택
+    Note over T: 키가 이미 있다<br/>→ 저장 실패
+    T-->>B: 다른 좌석을 고르세요

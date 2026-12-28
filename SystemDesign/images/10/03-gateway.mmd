@@ -1,0 +1,5 @@
+flowchart TD
+    U["앱 / 웹"] -->|"요청"| G["API 게이트웨이<br/>인증, 요청 제한<br/>라우팅"]
+    G -->|"/orders"| O[주문 서비스]
+    G -->|"/products"| P[상품 서비스]
+    G -->|"/users"| S[회원 서비스]

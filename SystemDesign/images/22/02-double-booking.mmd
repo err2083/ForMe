@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant A as 사용자 A
+    participant D as DB
+    participant B as 사용자 B
+    A->>D: A12 비었나요?
+    D-->>A: 네
+    B->>D: A12 비었나요?
+    D-->>B: 네
+    A->>D: A12를 판매로 변경
+    B->>D: A12를 판매로 변경
+    Note over A,B: 둘 다 샀다고 믿는다

@@ -1,0 +1,5 @@
+flowchart TD
+    A["① 집계 데이터<br/>bee 20<br/>beer 10"] --> B["② 앞 글자로 펼치기<br/>b, be, bee → bee<br/>b, be, bee, beer → beer"]
+    B --> C["③ 앞 글자끼리 모아<br/>순위 매기기<br/>bee: 1위 bee, 2위 beer"]
+    C --> D["④ 상위 k개만<br/>남기기"]
+    D --> E["⑤ 목록으로 저장<br/>bee → bee, beer<br/>beer → beer"]

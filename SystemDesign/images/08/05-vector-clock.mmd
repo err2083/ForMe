@@ -1,0 +1,10 @@
+flowchart TD
+    D1["D1<br/>[X,1]"] -->|X가 수정| D2["D2<br/>[X,2]"]
+    D2 -->|Y가 수정| D3["D3<br/>[X,2] [Y,1]"]
+    D2 -->|Z가 수정| D4["D4<br/>[X,2] [Z,1]"]
+    D3 -->|둘 다 읽고| D5["D5<br/>[X,3] [Y,1] [Z,1]"]
+    D4 -->|합쳐서 X가 저장| D5
+    classDef bad fill:#fadbd8,stroke:#c0392b,color:#111
+    classDef ok fill:#d5f5e3,stroke:#1e8449,color:#111
+    class D3,D4 bad
+    class D5 ok

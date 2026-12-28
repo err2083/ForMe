@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant B as 브라우저
+    participant W as 신발 가게 사이트
+    participant T as 추적 서버
+    B->>W: 주문 완료 페이지 열기
+    W-->>B: HTML (픽셀 태그 포함)
+    B->>T: 1x1 이미지 요청<br/>+ 쿠키, IP, 브라우저 정보
+    T-->>B: 투명 이미지
+    Note over T: "이 브라우저가 주문했다"를 기록

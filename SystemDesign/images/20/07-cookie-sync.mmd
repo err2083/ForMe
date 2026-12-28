@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant B as 브라우저
+    participant D as DSP
+    participant X as 익스체인지
+    B->>D: 동기화 픽셀 요청<br/>(DSP 쿠키: 789)
+    D-->>B: 302: 익스체인지로 가세요<br/>dsp_user_id=789
+    B->>X: dsp_user_id=789<br/>(익스체인지 쿠키: 123)
+    Note over X: 매칭 테이블에 저장<br/>123 = DSP의 789
+    X-->>B: 투명 이미지

@@ -1,0 +1,13 @@
+%%{init: {"sequence": {"actorMargin": 25, "width": 125}}}%%
+sequenceDiagram
+    participant A as A의 앱
+    participant S1 as 채팅 서버 1
+    participant S2 as 채팅 서버 2
+    participant B as B의 앱
+    A->>S1: 메시지 (임시 번호 x7)
+    Note over S1: DB에 메시지와<br/>B의 수신함 저장
+    S1-->>A: 서버가 받았음
+    S1->>S2: 발행<br/>(Redis Pub/Sub)
+    S2->>B: 메시지
+    B-->>S2: 받았음 (ack)
+    Note over S2: B의 수신함에서<br/>삭제

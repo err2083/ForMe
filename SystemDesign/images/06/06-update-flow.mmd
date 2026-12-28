@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant G as 에이전트
+    participant F as 로컬 파일
+    participant A as 앱
+    Note over G: ZooKeeper에서<br/>새 값(50)을 받음
+    G->>F: 임시 파일에 쓰고<br/>이름 바꾸기
+    F-->>A: 변경 감지
+    A->>F: 다시 읽기
+    F-->>A: 한도 = 50
+    alt 올바른 값
+        Note right of A: 메모리의<br/>설정 교체
+    else 잘못된 값
+        Note right of A: 쓰던 설정 유지<br/>오류 기록
+    end

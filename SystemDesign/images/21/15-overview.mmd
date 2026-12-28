@@ -1,0 +1,14 @@
+flowchart TD
+    L[Log watcher] --> Q1[["큐 1<br/>클릭 원본"]]
+    Q1 --> W1[DB writer]
+    Q1 --> A["집계 서비스<br/>Map, 집계, Reduce"]
+    A <-->|"저장 / 복구"| S[("스냅샷<br/>저장소")]
+    W1 --> R[("원본<br/>저장소")]
+    R -.->|틀렸을 때만| C["재계산<br/>(별도 집계)"]
+    A --> Q2[["큐 2<br/>집계 결과"]]
+    C -.-> Q2
+    Q2 --> W2[DB writer]
+    W2 --> DB[("집계 DB")]
+    U["조회 서비스"] -->|조회| DB
+    X["대사<br/>(Reconciliation)"] -->|비교| R
+    X -->|비교| DB

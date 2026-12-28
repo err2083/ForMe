@@ -1,0 +1,10 @@
+flowchart TD
+    subgraph key["검색어로 나누기"]
+        A["apple 300건<br/>banana 20건"] -->|"apple 300"| P1["컨슈머 1<br/>300건 (과부하)"]
+        A -->|"banana 20"| P2["컨슈머 2<br/>20건"]
+    end
+    subgraph rr["돌아가며 나누기"]
+        B["apple 300건<br/>banana 20건"] -->|"apple 150<br/>banana 10"| R1["컨슈머 1<br/>160건"]
+        B -->|"apple 150<br/>banana 10"| R2["컨슈머 2<br/>160건"]
+    end
+    key ~~~ rr

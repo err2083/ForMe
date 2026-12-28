@@ -1,0 +1,4 @@
+flowchart TD
+    E["검색어 apple"] --> S["Count-Min Sketch<br/>각 행에서 한 칸씩 +1"]
+    S -->|"추정 횟수 41"| H["최소 힙 + 해시맵<br/>상위 K개의<br/>이름과 횟수"]
+    H --> R["현재 상위 K개"]

@@ -1,0 +1,15 @@
+%%{init: {"sequence": {"actorMargin": 20, "width": 120}}}%%
+sequenceDiagram
+    participant U as 글쓴이
+    participant W as 웹 서버
+    participant P as 글 서비스
+    participant F as 팬아웃<br/>서비스
+    U->>W: 글 올리기
+    Note over W: 인증<br/>처리율 제한
+    W->>P: 글 저장
+    Note over P: DB 저장<br/>→ 캐시 저장
+    P-->>W: 글 ID 101
+    W->>F: 101번 글이 생겼다
+    F-->>W: 접수
+    W-->>U: 올렸습니다
+    Note over F: 친구 피드에<br/>넣는 일은<br/>계속된다

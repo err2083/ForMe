@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as 많은 사용자
+    participant S as API 서버
+    participant R as Redis
+    participant D as DB
+    Note over R: 10초가 지나 만료
+    U->>S: 순위표 요청이 몰림
+    S->>R: 순위표 있나요?
+    R-->>S: 없음
+    S->>D: 무거운 집계를<br/>요청마다 실행
+    Note over D: 과부하

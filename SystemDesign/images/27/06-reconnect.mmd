@@ -1,0 +1,14 @@
+%%{init: {"sequence": {"actorMargin": 25, "width": 125}}}%%
+sequenceDiagram
+    participant B as B의 앱
+    participant S as 채팅 서버
+    participant R as Redis Pub/Sub
+    participant D as DB
+    B->>S: 다시 접속
+    S->>R: ① B 채널 구독
+    S->>D: ② B의 수신함 조회
+    D-->>S: 밀린 메시지
+    S->>B: ③ 밀린 메시지
+    Note over B: 이미 가진 번호는<br/>무시
+    B-->>S: 받았음 (ack)
+    S->>D: ④ 수신함에서 삭제

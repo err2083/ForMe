@@ -1,0 +1,7 @@
+flowchart TD
+    O[주문 서비스] -->|"1. payment 주소는?"| D["클러스터 DNS"]
+    D -->|"2. 고정 가상 IP"| O
+    O -->|"3. 가상 IP로 요청"| S{{"payment 서비스<br/>목록에서 하나 선택"}}
+    S --> P1["결제 Pod 1<br/>10.0.1.5"]
+    S --> P2["결제 Pod 2<br/>10.0.2.8"]
+    E[("EndpointSlice<br/>정상 Pod 목록")] -.->|"목록 제공"| S

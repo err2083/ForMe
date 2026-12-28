@@ -1,0 +1,6 @@
+flowchart TD
+    Z[("ZooKeeper")] -->|"변경 알림, 새 값"| G
+    subgraph M["서버 한 대&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+        G["에이전트<br/>(사이드카)"] -->|"파일로 저장"| F[("로컬 디스크<br/>rate_limiter.json<br/>abtesting.json")]
+        F -->|"파일을 읽음"| A["앱<br/>(Python / Go)"]
+    end

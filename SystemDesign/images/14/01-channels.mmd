@@ -1,0 +1,6 @@
+flowchart TD
+    N["우리 알림 시스템<br/>(Provider)"]
+    N --> A["APNs"] --> I["iPhone"]
+    N --> F["FCM"] --> D["Android"]
+    N --> S["SMS<br/>업체"] --> P["문자 앱"]
+    N --> E["이메일<br/>업체"] --> M["메일함"]

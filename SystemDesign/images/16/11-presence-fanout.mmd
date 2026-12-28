@@ -1,0 +1,11 @@
+flowchart TD
+    A["A가 온라인이 됨"] --> P
+    subgraph P["접속 상태 서버"]
+        direction LR
+        AB[["채널<br/>A-B"]]
+        AC[["채널<br/>A-C"]]
+        AD[["채널<br/>A-D"]]
+    end
+    AB -->|"알림"| B["친구 B"]
+    AC -->|"알림"| C["친구 C"]
+    AD -->|"알림"| D["친구 D"]

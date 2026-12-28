@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant B as 받는 사람
+    participant S as 서버
+    B->>S: 새 메시지 있어?
+    Note over S: 답하지 않고 붙잡아 둠
+    Note over S: 메시지 도착
+    S-->>B: "안녕"
+    B->>S: 바로 다시 요청
+    Note over S: 제한 시간까지 메시지 없음
+    S-->>B: 없음 (시간 초과)
+    B->>S: 바로 다시 요청

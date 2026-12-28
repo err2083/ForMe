@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant C as 클릭
+    participant A as 집계 노드 (기다림 15초)
+    C->>A: ① 17초에 클릭
+    Note over A: 워터마크 2초
+    C->>A: ② 45초에 클릭, 늦게 도착
+    Note over A: 워터마크 30초<br/>0~60초 창에 ② 포함
+    C->>A: ③ 75초에 클릭
+    Note over A: 워터마크 60초<br/>0~60초 창을 닫고 결과 2건
+    C->>A: ④ 50초에 클릭, 너무 늦게 도착
+    Note over A: 이미 닫힌 창<br/>기본 설정이면 버림

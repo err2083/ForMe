@@ -1,0 +1,11 @@
+flowchart TD
+    A[앱 서버들] -->|"ID 주세요"| L{{로드 밸런서}}
+    L --> G
+    subgraph G["생성기 여러 대"]
+        direction LR
+        G1["센터 1<br/>머신 1"]
+        G2["센터 1<br/>머신 2"]
+    end
+    G -->|"64비트 ID"| R["시각 + 센터 + 머신<br/>+ 일련번호"]
+    Z[("ZooKeeper<br/>머신 ID 등록")] -.->|"시작할 때"| G
+    N["NTP<br/>시계 맞춤"] -.->|"계속"| G

@@ -1,0 +1,19 @@
+---
+config:
+  sequence:
+    width: 100
+    actorMargin: 25
+---
+sequenceDiagram
+    participant K1 as 큐 1
+    participant A as 집계 노드
+    participant S as 오프셋<br/>저장소
+    participant K2 as 큐 2
+    K1-->>A: 100~109
+    A->>S: 다음 위치 110 저장
+    Note over A: 결과를 보내기 전에 죽음
+    Note over A: 다시 시작
+    A->>S: 어디까지 했나?
+    S-->>A: 다음은 110
+    A->>K1: 오프셋 110부터 주세요
+    Note over K2: 100~109의 결과는<br/>영영 오지 않음

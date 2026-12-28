@@ -1,0 +1,12 @@
+flowchart TD
+    subgraph V1["버전 1"]
+        direction LR
+        A1["블록 A"] ~~~ B1["블록 B"] ~~~ C1["블록 C"]
+    end
+    subgraph V2["버전 2"]
+        direction LR
+        A2["블록 A"] ~~~ B2["블록 B'<br/>(바뀜)"] ~~~ C2["블록 C"]
+    end
+    V1 -->|"가운데를 수정"| V2
+    V2 -->|"B'만 전송"| S["클라우드 저장소"]
+    style B2 fill:#ffe8b3,stroke:#d98c00

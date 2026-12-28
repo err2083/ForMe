@@ -1,0 +1,9 @@
+flowchart TD
+    L[Log watcher] --> Q1[["큐 1<br/>클릭 원본"]]
+    Q1 --> A[집계 서비스]
+    Q1 --> W1[DB writer]
+    W1 --> R[("원본 저장소")]
+    A --> Q2[["큐 2<br/>집계 결과"]]
+    Q2 --> W2[DB writer]
+    W2 --> DB[("집계 DB")]
+    S[조회 서비스] -->|조회| DB

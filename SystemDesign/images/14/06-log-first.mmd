@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant S as 서비스
+    participant N as 알림 서버
+    participant L as 알림 로그 DB
+    participant Q as 큐
+    S->>N: 알림 요청 (event_id)
+    N->>L: 대기(PENDING)로 저장
+    N-->>S: 접수했음
+    Note over N,L: 여기서 서버가 죽어도<br/>로그에 "대기"가 남는다
+    N->>Q: 큐에 넣기
+    loop 주기적으로
+        N->>L: 오래된 "대기" 찾기
+        N->>Q: 다시 넣기
+    end

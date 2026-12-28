@@ -1,0 +1,7 @@
+flowchart TD
+    U[사용자] --> M
+    subgraph M["앱 하나 (함께 배포)"]
+        direction TB
+        A[주문] ~~~ B[결제] ~~~ C[추천]
+    end
+    M --> D[("DB 하나")]

@@ -1,0 +1,12 @@
+flowchart TD
+    S1["S1 (제거됨)<br/>key0, key4"]
+    S0["S0<br/>key1, key3"]
+    S2["S2<br/>key2, key6"]
+    S3["S3<br/>key5, key7"]
+    S1 -->|key0| S0
+    S1 -->|key4| S2
+    S0 ==>|"key3 (안 옮겨도 됐다)"| S3
+    S3 ==>|"key5, key7 (안 옮겨도 됐다)"| S0
+    classDef gone fill:#eee,stroke:#999,stroke-dasharray:4 4,color:#555
+    class S1 gone
+    linkStyle 2,3 stroke:#d33,stroke-width:3px

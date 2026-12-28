@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant A as A의 요청
+    participant R as Redis (A와 B의 칸)
+    participant B as B의 요청
+    Note over A,B: 각자 Cassandra에 먼저 저장
+    A->>R: A의 좋아요 기록 + B 확인
+    R-->>A: B는 아직 없음
+    B->>R: B의 좋아요 기록 + A 확인
+    R-->>B: A가 있음
+    Note over B: 매칭!

@@ -1,0 +1,12 @@
+flowchart TD
+    K(["키 K0"]) -->|시계 방향| N2["N2<br/>복제본 1"]
+    N2 --> N3["N3<br/>복제본 2"]
+    N3 --> N4["N4<br/>복제본 3"]
+    N4 -.->|3개를 채웠으니 멈춤| N1["N1<br/>K0 없음"]
+    N1 -.->|처음으로| K
+    classDef key fill:#d5f5e3,stroke:#1e8449,color:#111
+    classDef rep fill:#d6eaf8,stroke:#2471a3,color:#111
+    classDef no fill:#f2f3f4,stroke:#909497,color:#555
+    class K key
+    class N2,N3,N4 rep
+    class N1 no

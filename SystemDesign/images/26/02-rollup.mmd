@@ -1,0 +1,8 @@
+flowchart TD
+    subgraph raw["원본 6줄"]
+        R["10:00:03 apple<br/>10:00:15 apple<br/>10:00:21 banana<br/>10:00:40 apple<br/>10:01:02 apple<br/>10:01:30 banana"]
+    end
+    subgraph roll["1분 카운터 4줄"]
+        C["10:00 apple 3<br/>10:00 banana 1<br/>10:01 apple 1<br/>10:01 banana 1"]
+    end
+    raw -->|"초를 버리고<br/>같은 검색어끼리 합침"| roll

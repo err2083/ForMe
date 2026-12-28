@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant C as 크롤러
+    participant S as 웹 서버
+    C->>S: 첫 요청
+    S-->>C: 200 + 본문, ETag "v1"
+    Note over C: 며칠 뒤 다시 방문
+    C->>S: If-None-Match: "v1"
+    alt 바뀌지 않음
+        S-->>C: 304 (본문 없음)
+    else 바뀜
+        S-->>C: 200 + 새 본문, ETag "v2"
+    end

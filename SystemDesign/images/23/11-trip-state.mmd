@@ -1,0 +1,7 @@
+flowchart TD
+    A["호출됨<br/>REQUESTED"] -->|"기사 수락"| B["수락됨<br/>ACCEPTED"]
+    B -->|"승객 탑승"| C["운행 중<br/>STARTED"]
+    C -->|"도착"| D["완료<br/>COMPLETED"]
+    A -->|"1분 안에<br/>기사 없음"| N["매칭 실패<br/>NO_DRIVER"]
+    A -->|"취소"| X["취소됨<br/>CANCELLED"]
+    B -->|"취소"| X

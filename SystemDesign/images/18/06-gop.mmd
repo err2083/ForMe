@@ -1,0 +1,11 @@
+flowchart TD
+    V["원본 영상"] --> G1
+    V --> G2
+    subgraph G1["GOP 1"]
+        direction TB
+        I1["완전한 그림<br/>(I 프레임)"] --> P1["바뀐 부분만"] --> P2["바뀐 부분만"]
+    end
+    subgraph G2["GOP 2"]
+        direction TB
+        I2["완전한 그림<br/>(I 프레임)"] --> P3["바뀐 부분만"] --> P4["바뀐 부분만"]
+    end

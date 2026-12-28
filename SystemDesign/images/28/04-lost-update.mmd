@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant A as 워커 A
+    participant R as Redis<br/>(JSON 한 덩어리)
+    participant B as 워커 B
+    A->>R: 순위표 읽기
+    B->>R: 순위표 읽기
+    A->>R: 철수 점수를 고쳐 전체 저장
+    B->>R: 영희 점수를 고쳐 전체 저장
+    Note over A,B: 철수 점수가 사라진다

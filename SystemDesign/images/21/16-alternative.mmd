@@ -1,0 +1,8 @@
+flowchart TD
+    L[Log watcher] --> Q[["메시지 큐"]]
+    Q --> E[Rate control engine]
+    E --> CH[("ClickHouse / Druid")]
+    E --> H[("Hive")]
+    H --> ES[("Elasticsearch")]
+    M["광고주용 분석 화면"] -->|집계 조회| CH
+    D["데이터 과학자"] -->|조회| ES

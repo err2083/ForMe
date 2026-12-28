@@ -1,0 +1,6 @@
+flowchart TD
+    B["현장의 브라우저"]
+    B -->|"/index.html<br/>/js/ui.js"| S["누구나 같은 파일<br/>(정적)"]
+    B -->|"/api/query?id=user1"| D["사람마다 다른 결과<br/>(동적)"]
+    S --> CDN["CDN<br/>가까운 곳에 복사"]
+    D --> G["GSLB<br/>지역 서버를 선택"]

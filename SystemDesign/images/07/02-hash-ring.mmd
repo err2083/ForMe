@@ -1,0 +1,27 @@
+block-beta
+    columns 5
+    k6(("k6<br/>0.87")) space S0["서버 S0<br/>0"] space k1(("k1<br/>0.15"))
+    space space space space space
+    space space space space k2(("k2<br/>0.28"))
+    space space space space space
+    k5(("k5<br/>0.73")) space space space S1["서버 S1<br/>0.3"]
+    space space space space space
+    S2["서버 S2<br/>0.6"] space k4(("k4<br/>0.53")) space k3(("k3<br/>0.4"))
+    S0 --> k1
+    k1 --> k2
+    k2 --> S1
+    S1 --> k3
+    k3 --> k4
+    k4 --> S2
+    S2 --> k5
+    k5 --> k6
+    k6 --> S0
+    style S0 fill:#d9c2ea,stroke:#555555,stroke-width:2px
+    style k1 fill:#a9dcf5,stroke:#555555
+    style k2 fill:#a9dcf5,stroke:#555555
+    style S1 fill:#a9dcf5,stroke:#555555,stroke-width:2px
+    style k3 fill:#ffc2ec,stroke:#555555
+    style k4 fill:#ffc2ec,stroke:#555555
+    style S2 fill:#ffc2ec,stroke:#555555,stroke-width:2px
+    style k5 fill:#d9c2ea,stroke:#555555
+    style k6 fill:#d9c2ea,stroke:#555555

@@ -1,0 +1,8 @@
+flowchart TD
+    C["관리 화면<br/>검사, 이력, 되돌리기"] -->|"설정 저장"| V[("ZooKeeper<br/>투표 서버(원본)")]
+    V --> O["옵저버들<br/>읽기, watch 담당"]
+    O -->|"알림, 새 값"| G
+    subgraph M["서버마다&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+        G["에이전트"] -->|"파일 교체"| F[("로컬 파일<br/>마지막으로 받은 값")]
+        F -->|"시작할 때,<br/>바뀔 때"| A["앱<br/>메모리에서 사용"]
+    end

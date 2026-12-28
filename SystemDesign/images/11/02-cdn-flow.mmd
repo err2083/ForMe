@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant U as 사용자
+    participant D as DNS
+    participant E as 엣지 서버
+    participant O as 원본 서버
+    U->>D: constsite.com 주소는?
+    D-->>U: 가까운 엣지의 IP
+    U->>E: /js/ui.js
+    alt 엣지에 있으면
+        E-->>U: 바로 응답
+    else 엣지에 없으면
+        E->>O: 가져오기
+        O-->>E: ui.js
+        E-->>U: 응답하고 저장
+    end

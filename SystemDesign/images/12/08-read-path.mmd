@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant U as 브라우저
+    participant W as 웹 서버
+    participant C as 캐시
+    participant D as DB
+    U->>W: GET /zn9edcu
+    W->>C: zn9edcu 있어?
+    alt 캐시에 있다
+        C-->>W: 긴 URL
+    else 캐시에 없다
+        C-->>W: 없음
+        W->>D: zn9edcu 조회
+        D-->>W: 긴 URL
+        W->>C: 저장 (만료 시간 포함)
+    end
+    W-->>U: 302 + Location: 긴 URL

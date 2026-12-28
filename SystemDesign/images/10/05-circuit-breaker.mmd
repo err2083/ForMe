@@ -1,0 +1,10 @@
+stateDiagram-v2
+    direction TB
+    state "닫힘: 평소처럼 호출" as C
+    state "열림: 호출하지 않고 바로 실패" as O
+    state "반열림: 몇 건만 시험 호출" as H
+    [*] --> C
+    C --> O: 실패가 기준을 넘음
+    O --> H: 정해 둔 시간이 지남
+    H --> C: 시험 성공
+    H --> O: 시험 실패

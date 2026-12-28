@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant U as 브라우저
+    participant S as API 서버<br/>+ DB
+    participant Q as 큐
+    participant W as 채점 워커
+    U->>S: 코드 제출
+    Note over S: DB에 "대기 중" 저장
+    S->>Q: 제출 ID
+    S-->>U: 접수됨 (제출 ID)
+    Q->>W: 제출 ID
+    U->>S: 결과 나왔나요?
+    S-->>U: 대기 중
+    Note over W: 샌드박스에서 채점
+    W->>S: DB에 결과 저장
+    U->>S: 결과 나왔나요?
+    S-->>U: 정답

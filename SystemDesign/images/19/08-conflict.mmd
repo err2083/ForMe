@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant A as 사용자 A
+    participant S as 서버
+    participant B as 사용자 B
+    Note over A,B: 둘 다 버전 3을 열어 수정
+    A->>S: 저장 (버전 3에서 고침)
+    Note over S: 최신이 3 → 통과<br/>버전 4가 됨
+    S-->>A: 성공
+    B->>S: 저장 (버전 3에서 고침)
+    Note over S: 최신은 이미 4<br/>→ 충돌
+    S-->>B: 충돌
+    B->>S: 충돌 사본으로 따로 저장
+    Note over A,B: 두 파일이 모두 남는다

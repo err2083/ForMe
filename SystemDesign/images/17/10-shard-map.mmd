@@ -1,0 +1,10 @@
+%%{init: {"sequence": {"actorMargin": 20, "width": 130}}}%%
+sequenceDiagram
+    participant A as API 서버
+    participant M as 샤드 맵<br/>관리자
+    participant S as 샤드 3
+    Note over M: a~m → 1번<br/>n~r, t~z → 2번<br/>s → 3번
+    A->>M: ① sy는 어느 샤드?
+    M-->>A: 3번
+    A->>S: ② sy의 목록?
+    S-->>A: 추천 검색어 목록

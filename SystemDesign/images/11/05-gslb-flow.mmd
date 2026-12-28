@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant U as 브라우저
+    participant L as 로컬 DNS
+    participant D as 도메인의 DNS
+    participant G as GSLB
+    U->>L: 1. api 주소는?
+    L->>D: 2. api 주소는?
+    D-->>L: 3. GSLB에게 물어보세요
+    L->>G: 4. api 주소는?
+    Note over G: 상태, 위치, 규칙을<br/>보고 하나를 고름
+    G-->>L: 5. 198.51.100.10 (TTL 60초)
+    Note over L: 60초 동안 기억
+    L-->>U: 6. 198.51.100.10
+    Note over U: 이 IP의 데이터센터로<br/>직접 접속

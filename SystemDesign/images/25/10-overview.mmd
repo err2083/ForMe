@@ -1,0 +1,14 @@
+flowchart TD
+    U["앱"] <--> G["API 게이트웨이,<br/>로드 밸런서"]
+    G --> P["프로필 서비스<br/>여러 대"]
+    G --> S["스와이프 서비스<br/>여러 대"]
+    P --> PD[("프로필 DB<br/>PostgreSQL")]
+    P --> C[("카드 묶음<br/>캐시")]
+    P -->|"캐시에 없을 때"| E[("Elasticsearch")]
+    PD -->|"변경 전달"| E
+    E --> B["배치 작업"]
+    B --> C
+    S --> SD[("스와이프 DB<br/>Cassandra")]
+    S --> R[("Redis<br/>양쪽 확인")]
+    S -->|"매칭"| M[("매칭 DB")]
+    M --> N["알림"]

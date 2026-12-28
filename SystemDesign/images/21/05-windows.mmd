@@ -1,0 +1,23 @@
+---
+config:
+  gantt:
+    useWidth: 460
+    fontSize: 14
+    sectionFontSize: 14
+    barHeight: 28
+    barGap: 6
+    leftPadding: 90
+    rightPadding: 25
+---
+gantt
+    dateFormat HH:mm
+    axisFormat %M분
+    tickInterval 1minute
+    section 텀블링
+    창 1 :a1, 00:01, 1m
+    창 2 :a2, 00:02, 1m
+    창 3 :a3, 00:03, 1m
+    창 4 :a4, 00:04, 1m
+    section 슬라이딩
+    최근 3분 :b1, 00:01, 3m
+    1분 뒤의 최근 3분 :b2, 00:02, 3m

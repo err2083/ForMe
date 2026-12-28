@@ -1,0 +1,10 @@
+flowchart TD
+    Q1[["큐 1 (Kafka)"]] --> A[집계 서비스]
+    subgraph T["하나의 Kafka 트랜잭션"]
+        R["집계 결과<br/>→ 큐 2"]
+        O["읽은 위치<br/>→ 오프셋 토픽"]
+    end
+    A --> R
+    A --> O
+    T -->|"커밋된 것만 읽음"| W[DB writer]
+    W -->|"같은 키는 덮어쓰기"| DB[("집계 DB")]

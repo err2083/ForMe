@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant A as A의 요청
+    participant D as 스와이프 DB
+    participant B as B의 요청
+    A->>D: B가 나를 좋아했나요?
+    D-->>A: 아니요
+    B->>D: A가 나를 좋아했나요?
+    D-->>B: 아니요
+    A->>D: "A는 B가 좋다" 저장
+    B->>D: "B는 A가 좋다" 저장
+    Note over A,B: 둘 다 좋아했는데<br/>아무도 매칭을 모른다

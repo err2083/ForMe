@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant A as 앱
+    participant P as APNs / FCM
+    participant S as API 서버
+    participant D as DB
+    A->>P: 이 기기를 등록해 줘
+    P-->>A: 단말 토큰
+    A->>S: 로그인 정보 + 토큰
+    S->>D: user_id에 토큰 연결
+    Note over A,D: 앱을 켤 때마다 반복해 최신으로 유지

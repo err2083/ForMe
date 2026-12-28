@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant B as 브라우저
+    participant S as 단축 서버
+    participant A as 원래 사이트
+    B->>S: 짧은 URL 열기
+    S-->>B: 302 + Location: 긴 URL
+    Note over B: 주소를 읽고 스스로 이동
+    B->>A: 긴 URL 열기
+    A-->>B: 상품 페이지

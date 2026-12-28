@@ -1,0 +1,13 @@
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 35}}}%%
+flowchart TD
+    R(("루트")) ==> T["t"]
+    T ==> TR["tr"]
+    T --> TO["to"]
+    TO --> TOY["toy ✅<br/>14"]
+    TR --> TRE["tre"]
+    TR --> TRU["tru"]
+    TR --> TRY["try ✅<br/>29"]
+    TRE --> TREE["tree ✅<br/>10"]
+    TRU --> TRUE["true ✅<br/>35"]
+    classDef hit fill:#fff3bf,stroke:#f08c00
+    class TRE,TRU,TRY,TREE,TRUE hit

@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant A as 승객 A의 매칭
+    participant D as 기사 7의 상태
+    participant B as 승객 B의 매칭
+    A->>D: 비어 있나?
+    D-->>A: 비어 있음
+    B->>D: 비어 있나?
+    D-->>B: 비어 있음
+    A->>D: A에 배정
+    B->>D: B에 배정
+    Note over A,B: 기사 한 명에 승객 두 명

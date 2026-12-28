@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant O as 주문
+    participant P as 결제
+    participant S as 재고
+    O->>O: 주문 생성 (대기)
+    O->>P: 결제해 줘
+    P-->>O: 결제 완료
+    O->>S: 재고 차감해 줘
+    S-->>O: 실패 (품절)
+    Note over O,S: 여기서부터 보상
+    O->>P: 환불해 줘
+    P-->>O: 환불 완료
+    O->>O: 주문 취소로 변경

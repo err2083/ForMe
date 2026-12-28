@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant A as 기사 7
+    participant S as 매칭·호출 서비스
+    participant B as 기사 8
+    S->>A: 제안 51
+    Note over S: 15초 지남<br/>→ 현재 제안을 52로 변경
+    S->>B: 제안 52
+    A->>S: 제안 51 수락 (늦게 도착)
+    Note over S: 현재 제안은 52<br/>→ 0행 변경
+    S-->>A: 이미 끝난 제안입니다
+    B->>S: 제안 52 수락
+    Note over S: 1행 변경 → 확정
+    S-->>B: 배정되었습니다

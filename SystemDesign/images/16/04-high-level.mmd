@@ -1,0 +1,14 @@
+flowchart TD
+    U["사용자 앱"] -->|"로그인, 프로필<br/>HTTP"| L{{"로드 밸런서"}}
+    U <-->|"메시지, 접속 상태<br/>WebSocket"| RT
+    L --> API["API 서버<br/>(무상태)"]
+    subgraph RT["실시간 서비스 (상태 유지)"]
+        direction TB
+        C["채팅 서버"]
+        P["접속 상태 서버"]
+        C ~~~ P
+    end
+    API --> D1[("일반 데이터")]
+    RT --> D2[("채팅 기록,<br/>접속 상태")]
+    RT --> N["알림 서버"]
+    N --> X["외부 푸시 서비스<br/>APNs, FCM"]

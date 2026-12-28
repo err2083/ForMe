@@ -1,0 +1,17 @@
+%%{init: {"sequence": {"actorMargin": 20, "width": 120}}}%%
+sequenceDiagram
+    participant U as 사용자
+    participant A as API 서버
+    participant C as 트라이<br/>캐시
+    participant D as 트라이 DB
+    U->>A: tr 입력
+    A->>C: tr의 목록?
+    alt 캐시에 있음
+        C-->>A: true, try, tree
+    else 캐시에 없음
+        C-->>A: 없음
+        A->>D: tr의 목록?
+        D-->>A: true, try, tree
+        A->>C: 저장
+    end
+    A-->>U: true, try, tree

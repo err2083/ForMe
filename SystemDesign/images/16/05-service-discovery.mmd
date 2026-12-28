@@ -1,0 +1,13 @@
+%%{init: {"sequence": {"actorMargin": 12, "width": 110}}}%%
+sequenceDiagram
+    participant U as 사용자
+    participant A as API 서버
+    participant Z as ZooKeeper
+    participant C as 채팅 서버 2
+    C->>Z: 켜질 때 등록
+    U->>A: ① 로그인
+    A->>Z: ② 살아 있는<br/>서버는?
+    Z-->>A: 1번, 2번, 3번
+    Note over A: ③ 위치와<br/>여유로 고름
+    A-->>U: ④ 2번으로<br/>접속하세요
+    U->>C: ⑤ 연결

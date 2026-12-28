@@ -1,0 +1,5 @@
+flowchart TD
+    A["대기 (pending)<br/>알림 서버가 기록"] --> B["보냄 (sent)<br/>워커가 기록"]
+    B --> C["도착 (delivered)<br/>업체나 앱이 알려 줌"]
+    C --> D["클릭 (click)<br/>앱, 링크가 알려 줌"]
+    B --> E["실패 (failed)<br/>죽은 토큰, 반송 등"]

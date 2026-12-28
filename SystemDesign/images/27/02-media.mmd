@@ -1,0 +1,15 @@
+%%{init: {"sequence": {"actorMargin": 20, "width": 120}}}%%
+sequenceDiagram
+    participant A as A의 앱
+    participant S as 채팅 서버
+    participant O as S3
+    participant B as B의 앱
+    A->>S: 사진을 보내고 싶어요
+    S-->>A: 업로드 주소<br/>(짧은 시간만 유효)
+    A->>O: 사진 올리기
+    O-->>A: 저장 완료
+    A->>S: 메시지 (사진 위치)
+    Note over S: DB에는<br/>위치만 저장
+    S->>B: 메시지 (사진 위치,<br/>다운로드 주소)
+    B->>O: 사진 요청
+    O-->>B: 사진

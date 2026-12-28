@@ -1,0 +1,11 @@
+%%{init: {"sequence": {"actorMargin": 30, "width": 130}}}%%
+sequenceDiagram
+    participant U as 사용자
+    participant A as API 서버
+    participant S as 원본 저장소
+    U->>A: 영상을 올리고 싶어요<br/>(제목, 크기, 형식)
+    Note over A: 로그인, 크기 확인<br/>영상 ID 만들기
+    A-->>U: 업로드 주소<br/>(짧은 시간만 유효)
+    U->>S: 영상 파일 올리기
+    Note over S: 서명과 만료<br/>시간 확인
+    S-->>U: 저장 완료

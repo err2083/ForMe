@@ -1,0 +1,9 @@
+flowchart TD
+    R["루트 비교<br/>H(ABCD) ≠ H(ABCE)<br/>다르다"] --> L["왼쪽 비교<br/>H(AB) = H(AB)<br/>같다, 더 안 봄"]
+    R --> G["오른쪽 비교<br/>H(CD) ≠ H(CE)<br/>다르다"]
+    G --> C["키 3<br/>H(C) = H(C)<br/>같다"]
+    G --> D["키 4<br/>H(D) ≠ H(E)<br/>이것만 맞춘다"]
+    classDef bad fill:#fadbd8,stroke:#c0392b,color:#111
+    classDef ok fill:#d5f5e3,stroke:#1e8449,color:#111
+    class R,G,D bad
+    class L,C ok

@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant O as 코디네이터
+    participant A as 노드 A
+    participant D as 노드 D (대신)
+    Note over A: 잠깐 장애
+    O-xA: put(k, v)
+    O->>D: put(k, v) + 힌트 "원래 A의 것"
+    D-->>O: ack
+    Note over D: 따로 보관
+    Note over A: 복구
+    D->>A: 보관하던 k, v 전달
+    A-->>D: ack
+    Note over D: 전달했으니 삭제 가능

@@ -1,0 +1,5 @@
+flowchart TD
+    G["게이트웨이<br/>전체 900ms"] --> O["주문 서비스<br/>850ms"]
+    O --> S["재고 서비스<br/>50ms"]
+    O --> P["결제 서비스<br/>700ms (병목)"]
+    style P fill:#ffe3e3,stroke:#d33

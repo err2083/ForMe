@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant U as 현장 사용자
+    participant L as 현장 로컬 서버
+    participant D as 지역 데이터센터
+    Note over L,D: 인터넷 끊김
+    U->>L: 근무 기록 저장
+    Note over L: 로컬 DB에 저장하고<br/>보낼 목록에 추가
+    L-->>U: 저장 완료
+    Note over L,D: 인터넷 복구
+    L->>D: 밀린 기록 전송 (기록 ID 포함)
+    Note over D: 이미 받은 ID면<br/>다시 저장하지 않음
+    D-->>L: 받았음
+    Note over L: 보낼 목록에서 제거

@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant C as 설정 클라이언트
+    participant Z as ZooKeeper
+    C->>Z: 값 읽기 + watch 등록
+    Z-->>C: 한도 = 100
+    Note over Z: 운영자가 50으로 변경
+    Z-->>C: 바뀌었어! (새 값은 없음)
+    Note over Z: 일회용 watch는<br/>여기서 사라진다
+    C->>Z: 값 다시 읽기 + watch 재등록
+    Z-->>C: 한도 = 50

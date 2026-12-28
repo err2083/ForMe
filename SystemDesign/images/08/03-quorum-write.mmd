@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant C as 클라이언트
+    participant O as 코디네이터
+    participant N as N1, N2
+    participant N3 as N3 (느림)
+    C->>O: put(k, v)
+    O->>N: put(k, v)
+    O->>N3: put(k, v)
+    N-->>O: ack 2개
+    Note over O: W=2 충족
+    O-->>C: 성공
+    N3-->>O: 늦은 ack

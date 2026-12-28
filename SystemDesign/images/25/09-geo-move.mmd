@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as 앱
+    participant P as 프로필 서비스
+    participant W as 변경 전달 작업
+    participant E as Elasticsearch
+    U->>P: 새 위치 (서울 → 부산)
+    Note over P: DB 저장,<br/>서울 카드 묶음 삭제
+    P-->>U: 완료
+    P->>W: 위치가 바뀜
+    W->>E: 부산 칸에 추가
+    W->>E: 서울 칸에서 삭제

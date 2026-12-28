@@ -1,0 +1,13 @@
+flowchart TD
+    CP["컨트롤 플레인<br/>(규칙, 인증서 배포)"]
+    subgraph A["주문 Pod&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+        direction TB
+        A1[주문 앱] --> A2[프록시]
+    end
+    subgraph B["결제 Pod&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+        direction TB
+        B2[프록시] --> B1[결제 앱]
+    end
+    CP -.-> A2
+    CP -.-> B2
+    A2 -->|"mTLS 암호화"| B2

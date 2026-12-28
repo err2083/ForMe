@@ -1,0 +1,15 @@
+flowchart TD
+    subgraph ID["64비트 ID (위가 앞자리)"]
+        direction TB
+        S["부호 1비트<br/>항상 0"]
+        T["시각 41비트<br/>기준 시각부터 흐른 밀리초"]
+        D["데이터센터 5비트<br/>0 ~ 31"]
+        M["머신 5비트<br/>0 ~ 31"]
+        N["일련번호 12비트<br/>0 ~ 4095"]
+        S ~~~ T ~~~ D ~~~ M ~~~ N
+    end
+    style S fill:#eeeeee,stroke:#999
+    style T fill:#d6e8ff,stroke:#36c
+    style D fill:#ddf5dd,stroke:#393
+    style M fill:#ddf5dd,stroke:#393
+    style N fill:#fff0cc,stroke:#c90

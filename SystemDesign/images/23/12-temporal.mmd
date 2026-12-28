@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant W1 as 워커 1
+    participant T as Temporal<br/>(기록 보관)
+    participant W2 as 워커 2
+    W1->>T: 기사 7에게 제안함 (기록)
+    W1->>T: 15초 타이머 시작 (기록)
+    Note over W1: 서버가 죽음
+    Note over T: 타이머는 계속 유지
+    T->>W2: 15초 지남, 이어서 진행
+    Note over W2: 기록을 다시 읽어<br/>멈춘 곳까지 복원
+    W2->>T: 기사 8에게 제안함 (기록)

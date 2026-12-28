@@ -1,0 +1,6 @@
+flowchart TD
+    U["앱"] <--> G["API 게이트웨이"]
+    G <--> P["프로필 서비스"]
+    G <--> S["스와이프 서비스"]
+    P <--> PD[("프로필 DB<br/>PostgreSQL")]
+    S <--> SD[("스와이프 DB<br/>Cassandra")]

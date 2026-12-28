@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant A as A의 휴대폰
+    participant S as 채팅 서버
+    participant D as 저장소
+    A->>S: "안녕" (임시 번호 x7)
+    S->>D: 저장
+    S--xA: 받았음 (전달 실패)
+    Note over A: 답이 없네? 다시 보내자
+    A->>S: "안녕" (임시 번호 x7)
+    S->>D: x7이 이미 있나?
+    D-->>S: 있음
+    Note over S: 새로 저장하지 않음
+    S-->>A: 받았음

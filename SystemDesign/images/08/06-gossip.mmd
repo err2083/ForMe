@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant N4 as N4
+    participant N3 as N3
+    participant N1 as N1
+    N4->>N3: 내 카운터 8000
+    N3->>N1: 내가 아는 목록 (N4 = 8000)
+    Note over N1: N4 = 8000 기록, 08:39:20
+    Note over N4: 장애로 멈춤
+    N3->>N1: 목록 (N4 = 8000)
+    Note over N1: 그대로다. 시각을 갱신하지 않음
+    N3->>N1: 목록 (N4 = 8000)
+    Note over N1: 너무 오래 그대로다<br/>N4를 장애로 판단

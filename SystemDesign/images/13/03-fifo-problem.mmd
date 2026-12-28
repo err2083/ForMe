@@ -1,0 +1,8 @@
+flowchart TD
+    P["a.com 페이지에서<br/>링크 추출"] --> Q[["큐 하나<br/>a.com/1<br/>a.com/2<br/>a.com/3"]]
+    Q --> T1["스레드 1"]
+    Q --> T2["스레드 2"]
+    Q --> T3["스레드 3"]
+    T1 -->|"a.com/1"| H["a.com 서버<br/>요청이 동시에 몰림"]
+    T2 -->|"a.com/2"| H
+    T3 -->|"a.com/3"| H

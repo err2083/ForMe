@@ -1,0 +1,7 @@
+flowchart TD
+    U["User<br/>사용자"] -->|"1:M"| D["Device<br/>기기"]
+    U -->|"1:M"| N["Namespace<br/>최상위 폴더"]
+    N -->|"1:M"| F["File<br/>파일"]
+    F -->|"1:M"| V["File Version<br/>파일 버전"]
+    D -->|"1:M<br/>이 기기가 만든 버전"| V
+    V <-->|"M:N<br/>순서가 있는 블록 목록"| B["Block<br/>블록 (해시)"]

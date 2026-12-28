@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant H as 힙 (다음 요청 시각)
+    participant W as 워커
+    participant A as a.com
+    W->>H: 가장 이른 호스트는?
+    H-->>W: a.com, 10:00:00
+    Note over W: 그 시각이 될 때까지 대기
+    W->>A: 페이지 요청
+    A-->>W: 응답 (0.5초 걸림)
+    W->>H: a.com, 5초 뒤로 다시 등록
+    Note over H: 그동안 a.com은 뽑히지 않음

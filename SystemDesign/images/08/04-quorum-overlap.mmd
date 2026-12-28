@@ -1,0 +1,9 @@
+flowchart TD
+    W["쓰기 v2<br/>W = 2"] --> N1[("N1<br/>v2")]
+    W --> N2[("N2<br/>v2")]
+    N3[("N3<br/>v1 (옛 값)")]
+    N2 --> R["읽기<br/>R = 2"]
+    N3 --> R
+    R --> V["v1과 v2 중<br/>더 새로운 v2를 반환"]
+    classDef both fill:#d5f5e3,stroke:#1e8449,stroke-width:3px,color:#111
+    class N2 both

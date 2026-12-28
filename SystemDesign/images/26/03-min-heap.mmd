@@ -1,0 +1,5 @@
+flowchart TD
+    N["새 후보: cherry 40"] --> Q{"힙의 최솟값 25보다<br/>큰가?"}
+    H["크기 3인 최소 힙<br/>맨 위: banana 25<br/>그 아래: apple 90, melon 60"] -.->|맨 위만 확인| Q
+    Q -->|크다| Y["banana를 빼고<br/>cherry를 넣는다"]
+    Q -->|작거나 같다| X["버린다"]

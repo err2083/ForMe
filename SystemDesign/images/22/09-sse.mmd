@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as 브라우저
+    participant S as 실시간 서버
+    participant T as 좌석 서비스
+    U->>S: 연결 (공연 42)
+    T->>S: A12 선점됨
+    T->>S: B07 풀림
+    Note over S: 1초 동안 모으기
+    S-->>U: A12 선점됨, B07 풀림
+    T->>S: A12 판매됨
+    S-->>U: A12 판매됨

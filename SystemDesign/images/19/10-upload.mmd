@@ -1,0 +1,16 @@
+%%{init: {"sequence": {"actorMargin": 12, "width": 110}}}%%
+sequenceDiagram
+    participant A as 기기 A
+    participant P as API 서버
+    participant K as 블록 서버
+    participant N as 알림 서버
+    A->>P: ① 파일 정보,<br/>블록 해시 목록
+    Note over P: ② DB에<br/>"업로드 중"
+    P-->>A: ③ 없는 블록은<br/>B'
+    A->>K: ④ B' 전송
+    Note over K: ⑤ 압축, 암호화<br/>후 S3에 저장
+    K-->>A: 저장됨
+    A->>P: ⑥ 다 올렸음
+    Note over P: ⑦ 확인 후 DB를<br/>"완료"로
+    P->>N: ⑧ 새 버전 생김
+    Note over N: ⑨ 기다리던<br/>기기 B에 응답

@@ -1,0 +1,16 @@
+%%{init: {"sequence": {"actorMargin": 20, "width": 120}}}%%
+sequenceDiagram
+    participant U as 사용자
+    participant W as 웹 서버
+    participant N as 뉴스피드<br/>서비스
+    participant C as 글·사용자<br/>캐시
+    U->>W: 피드 열기
+    Note over W: 인증<br/>처리율 제한
+    W->>N: 내 피드 목록
+    Note over N: 피드 캐시<br/>읽기
+    N-->>W: 글 ID, 글쓴이 ID
+    W->>C: 글 내용, 글쓴이 정보
+    C-->>W: 본문, 이름, 사진 주소
+    Note over W: 볼 수 없는<br/>글 제외
+    W-->>U: 완성된 피드
+    Note over U: 사진, 영상은<br/>CDN에서 받기

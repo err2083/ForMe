@@ -1,0 +1,13 @@
+flowchart TD
+    W1(["자식 watch<br/>추가·삭제를 알림"]) -.-> P["/home/design/conf"]
+    P --> R["rate_limiter<br/>한도 = 50"]
+    P --> T["abtesting<br/>노출률 = 10"]
+    P -.->|"나중에 추가"| N["new_feature<br/>아직 없음"]
+    R ~~~ W2(["데이터 watch<br/>값 변경을 알림"])
+    T ~~~ W3(["데이터 watch<br/>값 변경을 알림"])
+    W2 -.-> R
+    W3 -.-> T
+    style N stroke-dasharray: 5 5
+    style W1 fill:#fff3cd,stroke:#d39e00
+    style W2 fill:#fff3cd,stroke:#d39e00
+    style W3 fill:#fff3cd,stroke:#d39e00

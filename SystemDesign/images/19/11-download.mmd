@@ -1,0 +1,15 @@
+%%{init: {"sequence": {"actorMargin": 12, "width": 110}}}%%
+sequenceDiagram
+    participant N as 알림 서버
+    participant B as 기기 B
+    participant P as API 서버
+    participant K as 블록 서버
+    N-->>B: ① 바뀐 게 있음
+    B->>P: ② 커서 다음<br/>변경은?
+    Note over P: ③ DB에서 조회
+    P-->>B: 새 버전 목록<br/>A, B', C
+    Note over B: ④ A, C는<br/>이미 있음
+    B->>K: ⑤ B' 요청
+    Note over K: S3에서 읽어<br/>복호화, 압축 해제
+    K-->>B: B'
+    Note over B: ⑥ 해시 확인 후<br/>파일 조립
