@@ -1,0 +1,5 @@
+flowchart TB
+    C["CronJob<br/>schedule: 매분"]
+    C -->|"1분"| J1[Job] --> P1[Pod]
+    C -->|"2분"| J2[Job] --> P2[Pod]
+    C -->|"3분"| J3[Job] --> P3[Pod]

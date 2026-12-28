@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant A as Pod A
+    participant D as 클러스터 DNS
+    participant S as Service<br/>service1
+    participant B as Pod B
+    A->>D: service1의 IP는?
+    D-->>A: 10.111.4.10
+    A->>S: 10.111.4.10으로 접속
+    S->>B: 연결된 Pod로 전달

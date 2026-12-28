@@ -1,0 +1,6 @@
+flowchart TB
+    P2["Pod 2<br/>메모리 값을 안 적음"] -.-x|"거부"| NS
+    P3["Pod 3<br/>requests 2Gi"] -.-x|"거부: 2 + 2 > 3"| NS
+    subgraph NS["Namespace (requests 한도 3Gi)"]
+        P1["Pod 1<br/>2Gi 사용 중"]
+    end

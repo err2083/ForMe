@@ -1,0 +1,5 @@
+flowchart TB
+    DS["DaemonSet<br/>nodeSelector<br/>os: centos"]
+    DS --> A["노드 1<br/>os=centos<br/>Pod ✅"]
+    DS --> B["노드 2<br/>os=centos<br/>Pod ✅"]
+    DS -.-x C["노드 3<br/>os=ubuntu<br/>Pod 없음"]

@@ -1,0 +1,6 @@
+flowchart TD
+    P["Pod"] -->|"이 저장소를 쓴다"| C["PVC<br/>10Gi 주세요"]
+    C -->|"종류를 지정"| S["StorageClass<br/>longhorn"]
+    S -->|"담당 프로그램"| V["프로비저너"]
+    V -->|"볼륨과 PV를 만든다"| W["PV<br/>실제 볼륨 정보"]
+    C <-->|"1:1로 연결"| W

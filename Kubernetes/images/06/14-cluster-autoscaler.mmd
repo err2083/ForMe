@@ -1,0 +1,4 @@
+flowchart TB
+    A["Pod1을 놓을<br/>자리가 없다<br/>(Pending)"] -->|"Cluster Autoscaler가 발견"| B["클라우드에<br/>노드 추가 요청"]
+    B -->|"새 노드가 등록됨"| C["스케줄러가 Pod1을<br/>새 노드에 배치"]
+    C -->|"나중에 노드가 한가해지면"| D["남은 Pod를<br/>옮길 수 있으면<br/>노드 삭제"]

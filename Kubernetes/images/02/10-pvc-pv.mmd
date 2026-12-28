@@ -1,0 +1,8 @@
+flowchart TB
+    subgraph USER["사용자 영역"]
+        P["Pod"] -->|"④ 이름으로 사용"| C["PVC pvc-01<br/>② 1G 요청"]
+    end
+    subgraph ADMIN["관리자 영역"]
+        V["PV pv-01<br/>① 1G 등록"] --> D[("실제 저장소<br/>노드 1의 /node-v")]
+    end
+    USER <-->|"③ PVC와 PV를<br/>1:1로 연결"| ADMIN

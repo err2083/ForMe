@@ -1,0 +1,6 @@
+flowchart TD
+    A["앱"] -->|"stdout / stderr"| R["컨테이너 런타임"]
+    R -->|"파일로 쓴다"| F["/var/log/pods/…/0.log"]
+    L["/var/log/containers/….log<br/>(바로가기)"] -.->|"가리킨다"| F
+    K["kubelet"] -->|"읽기, 오래된 파일 정리"| F
+    U["kubectl logs"] --> API["kube-apiserver"] --> K

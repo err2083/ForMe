@@ -1,0 +1,8 @@
+flowchart TB
+    subgraph POD["Pod의 status"]
+        direction TB
+        A["phase<br/>한 단어 요약<br/>예: Running"]
+        B["conditions<br/>통과한 관문 목록<br/>예: Ready = False"]
+        C["containerStatuses<br/>컨테이너마다 하나씩<br/>예: waiting, CrashLoopBackOff"]
+        A ~~~ B ~~~ C
+    end

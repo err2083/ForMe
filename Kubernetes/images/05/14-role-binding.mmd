@@ -1,0 +1,4 @@
+flowchart TB
+    B["RoleBinding<br/>둘을 잇는다"] -->|"subjects: 누구에게"| S["ServiceAccount<br/>pod-viewer"]
+    B -->|"roleRef: 어떤 권한을"| R["Role<br/>pods 조회 가능"]
+    R --> P["같은<br/>Namespace의<br/>Pod"]

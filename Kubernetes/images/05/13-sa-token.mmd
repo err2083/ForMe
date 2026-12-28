@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant L as kubelet (노드)
+    participant A as API 서버
+    participant P as Pod
+    L->>A: 이 Pod의 토큰을 주세요
+    A-->>L: 기한이 있는 토큰
+    L->>P: 파일로 넣어 준다
+    P->>A: 토큰을 붙여 API 호출
+    A-->>P: 인증 후 권한만큼 응답
+    Note over L,P: 만료 전에 kubelet이 새 토큰으로 바꾼다

@@ -1,0 +1,6 @@
+flowchart LR
+    P0["db-0"] --> C0["PVC<br/>data-db-0"] --> V0[("PV 0")]
+    P1["db-1"] --> C1["PVC<br/>data-db-1"] --> V1[("PV 1")]
+    OLD["옛 db-2 💥"] -.-x C2["PVC<br/>data-db-2<br/>(지워지지 않음)"]
+    NEW["새 db-2"] -->|"다시 연결"| C2
+    C2 --> V2[("PV 2")]

@@ -1,0 +1,14 @@
+flowchart TB
+    subgraph C["Calico"]
+        direction TB
+        P1["Pod"] ---|"cali…"| RT["노드의 라우팅 표<br/>+ 방화벽 규칙"]
+        P2["Pod"] ---|"cali…"| RT
+        RT --- CE["노드 eth0"]
+    end
+    subgraph B["kubenet (지금은 제거됨)"]
+        direction TB
+        A1["Pod"] ---|veth| BR["브리지 cbr0<br/>(가상 스위치)"]
+        A2["Pod"] ---|veth| BR
+        BR --- BE["노드 eth0"]
+    end
+    B ~~~ C

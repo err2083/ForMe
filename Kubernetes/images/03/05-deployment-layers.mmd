@@ -1,0 +1,6 @@
+flowchart TB
+    D["Deployment<br/>버전 교체 담당"]
+    D -->|"2 → 0"| R1["ReplicaSet v1<br/>type=app<br/>hash=aaa"]
+    D -->|"0 → 2"| R2["ReplicaSet v2<br/>type=app<br/>hash=bbb"]
+    R1 --> P1["Pod v1<br/>type=app<br/>hash=aaa"]
+    R2 --> P2["Pod v2<br/>type=app<br/>hash=bbb"]

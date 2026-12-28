@@ -1,0 +1,14 @@
+flowchart TB
+    subgraph H["Headless: 전화번호부"]
+        direction TB
+        C2["클라이언트"] -.->|"① 이름을 묻는다"| D2["DNS 답<br/>Pod IP 전부<br/>10.244.1.11<br/>10.244.1.12"]
+        C2 -->|"② 골라서 바로 접속"| P3["Pod pod4<br/>10.244.1.11"]
+    end
+    subgraph N["일반 Service: 대표 번호"]
+        direction TB
+        C1["클라이언트"] -.->|"① 이름을 묻는다"| D1["DNS 답<br/>Service IP 하나<br/>10.111.4.10"]
+        C1 -->|"② 대표 번호로 접속"| S1["Service<br/>10.111.4.10"]
+        S1 --> P1["Pod 1"]
+        S1 --> P2["Pod 2"]
+    end
+    N ~~~ H

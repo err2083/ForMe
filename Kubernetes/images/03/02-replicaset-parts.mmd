@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph RS["ReplicaSet"]
+        S["selector<br/>type=web<br/>(누구를 셀까)"]
+        R["replicas<br/>3<br/>(몇 개)"]
+        T["template<br/>Pod 설계도<br/>(무엇으로 만들까)"]
+        S ~~~ R ~~~ T
+    end
+    RS --> P1["Pod<br/>type=web"]
+    RS --> P2["Pod<br/>type=web"]
+    RS --> P3["Pod<br/>type=web"]

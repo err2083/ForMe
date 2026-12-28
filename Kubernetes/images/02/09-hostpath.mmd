@@ -1,0 +1,8 @@
+flowchart TB
+    N1 -.->|"Pod 2가 노드 2에<br/>다시 만들어짐"| N2
+    subgraph N1["노드 1"]
+        P2A["Pod 2<br/>(삭제됨)"] --> V1[("/node-v<br/>쌓아 둔 데이터")]
+    end
+    subgraph N2["노드 2"]
+        P2B["Pod 2<br/>(새로 생성)"] --> V2[("/node-v<br/>다른 폴더")]
+    end

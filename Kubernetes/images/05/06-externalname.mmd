@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant P as Pod
+    participant D as 클러스터 DNS
+    participant G as api.example.com
+    P->>D: partner-api의 주소는?
+    D-->>P: 별명입니다 (CNAME)<br/>→ api.example.com → 그 IP
+    P->>G: 바깥 서버로 바로 접속
+    Note over P,G: Service를 거쳐 가는 것이 아니다

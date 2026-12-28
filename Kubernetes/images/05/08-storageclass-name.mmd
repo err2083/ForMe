@@ -1,0 +1,5 @@
+flowchart TB
+    Q{"PVC의<br/>storageClass<br/>Name은?"}
+    Q -->|"#quot;fast#quot;"| A["fast 클래스로<br/>PV를 만든다"]
+    Q -->|"적지 않음"| B["기본(default)<br/>클래스를 쓴다"]
+    Q -->|"#quot;#quot; (빈 문자열)"| C["미리 만든,<br/>클래스 없는<br/>PV만 찾는다"]

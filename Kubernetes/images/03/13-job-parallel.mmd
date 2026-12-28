@@ -1,0 +1,6 @@
+flowchart TB
+    J["Job<br/>completions: 6<br/>parallelism: 2"]
+    J --> A["1번째<br/>Pod Pod"]
+    A -->|"끝나면 다음"| B["2번째<br/>Pod Pod"]
+    B -->|"끝나면 다음"| C["3번째<br/>Pod Pod"]
+    C --> D["6개 성공<br/>Job 완료"]

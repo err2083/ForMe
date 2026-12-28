@@ -1,0 +1,7 @@
+flowchart TB
+    subgraph CL["쿠버네티스 클러스터"]
+        M["컨트롤 플레인<br/>(강의의 Master)<br/>지시하고 관리"]
+        M --> N1["노드 1<br/>Pod, Pod"]
+        M --> N2["노드 2<br/>Pod"]
+        M --> N3["노드 3<br/>Pod"]
+    end

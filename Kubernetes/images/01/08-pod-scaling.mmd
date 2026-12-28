@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph V["VM 방식: 통째로 늘린다"]
+        direction TB
+        V1["VM 1<br/>A + B + C"]
+        V2["VM 2 (추가)<br/>A + B + C"]
+    end
+    subgraph K["쿠버네티스 방식: C만 늘린다"]
+        direction TB
+        subgraph PA["Pod"]
+            MA["컨테이너 A"]
+            MB["컨테이너 B"]
+        end
+        PC1["Pod<br/>컨테이너 C"]
+        PC2["Pod (추가)<br/>컨테이너 C"]
+        PC3["Pod (추가)<br/>컨테이너 C"]
+    end
+    V ~~~ K

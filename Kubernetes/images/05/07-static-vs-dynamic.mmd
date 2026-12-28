@@ -1,0 +1,13 @@
+flowchart TB
+    subgraph D["동적: 주문하면 만든다"]
+        direction TB
+        U2["사용자: PVC 생성"] --> SC["StorageClass<br/>담당 프로비저너 지정"]
+        SC --> V2["프로비저너가<br/>디스크와 PV를<br/>만든다"]
+        V2 --> B2["PVC와 PV 연결"]
+    end
+    subgraph S["정적: 미리 만들어 둔다"]
+        direction TB
+        A1["관리자<br/>디스크와 PV를<br/>하나씩 준비"] --> U1["사용자: PVC 생성"]
+        U1 --> B1["조건이 맞는<br/>PV와 연결"]
+    end
+    S ~~~ D

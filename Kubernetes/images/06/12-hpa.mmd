@@ -1,0 +1,5 @@
+flowchart TB
+    M["사용량"] --> H["HPA"]
+    H -->|"replicas 1 → 2"| D["Deployment"]
+    D --> P1["Pod<br/>CPU 1개"]
+    D -->|"추가"| P2["새 Pod<br/>CPU 1개"]

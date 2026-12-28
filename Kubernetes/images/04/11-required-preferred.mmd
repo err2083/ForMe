@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph R["required: 꼭 ch 라벨"]
+        direction TB
+        P1["Pod"] -->|"맞는 노드가 없다"| X["Pending"]
+    end
+    subgraph F["preferred: 되도록 ch 라벨"]
+        direction TB
+        P2["Pod"] -->|"맞는 노드가 없어도"| Y["다른 노드에 배정"]
+    end
+    R ~~~ F

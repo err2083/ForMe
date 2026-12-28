@@ -1,0 +1,7 @@
+flowchart TB
+    U[사용자] -->|HTTPS| IC["Ingress Controller"]
+    IC --> D["웹 Pod들<br/>(Deployment)"]
+    HPA["HPA"] -.->|"Pod 수 조절"| D
+    D -->|"db-0.db-headless"| S["db-0, db-1, db-2<br/>(StatefulSet)"]
+    S --> V[("Pod마다 전용 볼륨")]
+    CA["Cluster Autoscaler"] -.->|"자리가 모자라면<br/>노드 추가"| D

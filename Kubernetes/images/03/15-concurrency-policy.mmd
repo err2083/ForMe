@@ -1,0 +1,6 @@
+flowchart TB
+    Q["실행할 시간인데<br/>이전 Job이<br/>아직 실행 중"]
+    Q -->|"Allow (기본값)"| A["새 Job도 시작<br/>둘이 함께 돈다"]
+    Q -->|"Forbid"| F["새 Job을<br/>만들지 않는다"]
+    Q -->|"Replace"| R["이전 Job을 지우고<br/>새 Job 시작"]
+    F --> F2["이전 Job이 끝나면<br/>놓친 실행 1번을<br/>바로 할 수 있다"]

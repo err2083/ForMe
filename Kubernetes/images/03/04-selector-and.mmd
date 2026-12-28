@@ -1,0 +1,5 @@
+flowchart TB
+    RS["ReplicaSet의 selector<br/>type=web <b>그리고</b> ver 키가 있음"]
+    RS --> P1["Pod1 ✅<br/>type=web<br/>ver=v1"]
+    RS --> P2["Pod2 ✅<br/>type=web<br/>ver=alpha"]
+    RS -.-x P3["Pod3 ❌<br/>type=db<br/>ver=beta"]

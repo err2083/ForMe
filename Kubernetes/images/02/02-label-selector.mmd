@@ -1,0 +1,5 @@
+flowchart TB
+    S1["웹 전체 Service<br/>type=web"] --> P1["Pod 1<br/>type=web<br/>lo=dev"]
+    S1 --> P4["Pod 4<br/>type=web<br/>lo=production"]
+    S2["운영 Service<br/>lo=production"] --> P4
+    S2 --> P5["Pod 5<br/>type=db<br/>lo=production"]

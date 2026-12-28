@@ -1,0 +1,4 @@
+flowchart TB
+    U[사용자] --> S["Service<br/>selector: ver=v1 → ver=v2"]
+    S -.->|"바꾸기 전"| B["Deployment v1 (Blue)<br/>Pod 2개, ver=v1"]
+    S ==>|"바꾼 뒤"| G["Deployment v2 (Green)<br/>Pod 2개, ver=v2"]

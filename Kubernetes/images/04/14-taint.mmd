@@ -1,0 +1,4 @@
+flowchart TB
+    A["일반 Pod<br/>toleration 없음"] -.->|"거절"| G["GPU 노드<br/>taint:<br/>hw=gpu:NoSchedule"]
+    B["GPU 작업 Pod<br/>toleration 있음"] -->|"들어갈 수 있다"| G
+    B -->|"여기로 갈 수도 있다"| N["일반 노드<br/>taint 없음"]

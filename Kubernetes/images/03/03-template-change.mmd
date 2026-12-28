@@ -1,0 +1,4 @@
+flowchart TB
+    A["① 처음<br/>template: v1<br/>실제 Pod: v1 v1"]
+    A -->|"template만 v2로 바꾼다"| B["② 그대로다<br/>template: v2<br/>실제 Pod: v1 v1"]
+    B -->|"Pod 하나를 지운다"| C["③ 빈자리만 v2<br/>template: v2<br/>실제 Pod: v1 v2"]

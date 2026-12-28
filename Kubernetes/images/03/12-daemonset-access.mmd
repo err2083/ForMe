@@ -1,0 +1,4 @@
+flowchart TB
+    T1["① hostPort"] -->|"노드 1 IP:18080"| P1["노드 1의 Pod<br/>80번 포트"]
+    T2["② NodePort + Local"] -->|"노드 1 IP:30000"| S["Service<br/>같은 노드의<br/>Pod만 고른다"]
+    S --> P2["노드 1의 Pod<br/>80번 포트"]

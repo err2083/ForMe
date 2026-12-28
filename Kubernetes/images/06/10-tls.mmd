@@ -1,0 +1,4 @@
+flowchart TB
+    U[사용자] ==>|"HTTPS (암호화) 443"| IC["Ingress Controller<br/>여기서 암호를 푼다"]
+    SEC["Secret<br/>tls.crt, tls.key"] -.->|"인증서 제공"| IC
+    IC -->|"HTTP (평문)"| S["svc-https"] --> P["앱 Pod"]

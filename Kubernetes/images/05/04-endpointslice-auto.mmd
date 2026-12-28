@@ -1,0 +1,4 @@
+flowchart TB
+    S["Service service1<br/>selector<br/>app=web"] -->|"쿠버네티스가 자동으로 만든다"| E["EndpointSlice<br/>10.244.1.11:8080<br/>10.244.1.12:8080"]
+    E --> P1["Pod<br/>app=web<br/>10.244.1.11"]
+    E --> P2["Pod<br/>app=web<br/>10.244.1.12"]

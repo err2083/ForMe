@@ -1,0 +1,6 @@
+flowchart TB
+    K{{쿠버네티스}} --> POOL
+    subgraph POOL["함께 쓰는 서버들 (아침 상황)"]
+        direction LR
+        P1["A가 3대만큼 사용"] ~~~ P2["B가 1대만큼 사용"] ~~~ P3["C가 1대만큼 사용"] ~~~ P4["공용 예비 2대"]
+    end

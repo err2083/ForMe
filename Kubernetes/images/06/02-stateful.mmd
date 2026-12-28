@@ -1,0 +1,8 @@
+flowchart TB
+    IN["내부 시스템"]
+    IN -->|"읽기, 쓰기"| P["Primary"]
+    IN -->|"읽기만"| S["Secondary"]
+    P --> V1[("볼륨 1<br/>DB 데이터")]
+    S --> V2[("볼륨 2<br/>DB 데이터")]
+    P -.-|"상태 확인"| A["Arbiter<br/>투표만 한다<br/>DB 데이터 없음"]
+    S -.-|"상태 확인"| A

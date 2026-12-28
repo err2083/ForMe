@@ -1,0 +1,5 @@
+flowchart TB
+    A{"request나 limit을<br/>하나라도 적었나?"} -->|"아무것도 없다"| BE["BestEffort"]
+    A -->|"있다"| B{"모든 컨테이너에서<br/>CPU와 메모리 둘 다<br/>request와 limit이<br/>같은가?"}
+    B -->|"예"| G["Guaranteed"]
+    B -->|"아니오"| BU["Burstable"]

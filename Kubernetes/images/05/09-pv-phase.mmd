@@ -1,0 +1,6 @@
+flowchart TB
+    A["Available<br/>아직 임자가 없다"] -->|"PVC와 연결"| B["Bound<br/>사용 중"]
+    B -->|"PVC 삭제"| R["Released<br/>PVC가 사라졌다"]
+    R -->|"Retain"| K["PV와 데이터가<br/>남는다<br/>직접 정리한다"]
+    R -->|"Delete"| X["디스크와 PV를<br/>모두 지운다"]
+    R -->|"자동 회수 실패"| F["Failed"]

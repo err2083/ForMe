@@ -1,0 +1,11 @@
+flowchart TB
+    IN["20.111.156.66:8000<br/>으로 온 요청"] --> V
+    subgraph H["노드의 네트워크"]
+        V["cali… 인터페이스"]
+    end
+    V ---|"가상 케이블 (veth)"| E
+    subgraph P["Pod의 네트워크 namespace"]
+        E["eth0<br/>20.111.156.66<br/>(pause가 유지)"]
+        E -->|8000| C1["컨테이너 1"]
+        E -->|8080| C2["컨테이너 2"]
+    end

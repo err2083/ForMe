@@ -1,0 +1,5 @@
+flowchart TB
+    U["www.mall.com<br/>사용자"] --> I["Ingress<br/>규칙대로 나누기"]
+    I -->|"/"| S1["svc-shopping"] --> P1["쇼핑 Pod"]
+    I -->|"/customer"| S2["svc-customer"] --> P2["고객센터 Pod"]
+    I -->|"/order"| S3["svc-order"] --> P3["주문 Pod"]

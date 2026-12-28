@@ -1,0 +1,7 @@
+flowchart TD
+    T["kubectl top<br/>HPA"] --> A["kube-apiserver"]
+    A --> M["metrics-server<br/>사용량 모으기"]
+    M -->|"주기적으로 가져온다"| K1
+    subgraph N["노드마다"]
+        K1["kubelet<br/>(cAdvisor 내장)"] --> C["컨테이너의<br/>CPU, 메모리"]
+    end

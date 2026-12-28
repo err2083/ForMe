@@ -1,0 +1,6 @@
+flowchart TB
+    U["사람<br/>인증서, 토큰"] --> API
+    P["Pod"] -->|"이름을<br/>묻는다"| DNS["클러스터 DNS<br/>Headless →<br/>Pod IP 목록<br/>ExternalName →<br/>바깥 도메인"]
+    P -->|"ServiceAccount<br/>토큰"| API["API 서버<br/>인증 → 인가<br/>→ Admission"]
+    P -->|"저장"| PVC["PVC"]
+    PVC --> PV["PV + 디스크<br/>StorageClass로<br/>자동 생성"]

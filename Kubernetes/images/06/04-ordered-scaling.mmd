@@ -1,0 +1,10 @@
+flowchart LR
+    subgraph UP["늘릴 때: 0번부터"]
+        direction TB
+        A0["db-0 생성"] -->|"Ready가 되면"| A1["db-1 생성"] -->|"Ready가 되면"| A2["db-2 생성"]
+    end
+    subgraph DOWN["줄일 때: 큰 번호부터"]
+        direction TB
+        B2["db-2 종료"] -->|"완전히 끝나면"| B1["db-1 종료"] -->|"완전히 끝나면"| B0["db-0 종료"]
+    end
+    UP ~~~ DOWN

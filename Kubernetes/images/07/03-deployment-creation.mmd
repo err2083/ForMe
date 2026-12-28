@@ -1,0 +1,6 @@
+flowchart TD
+    U["사용자<br/>Deployment 생성"] --> D["Deployment<br/>컨트롤러"]
+    D -->|"ReplicaSet 생성"| R["ReplicaSet<br/>컨트롤러"]
+    R -->|"Pod 2개 생성"| S["스케줄러<br/>노드 결정"]
+    S --> K1["노드 1의 kubelet<br/>Pod 실행"]
+    S --> K2["노드 2의 kubelet<br/>Pod 실행"]

@@ -1,0 +1,17 @@
+flowchart BT
+    subgraph CT["컨테이너"]
+        direction BT
+        H2[서버] --> O2["호스트 OS<br/>(커널을 함께 사용)"]
+        O2 --> R[컨테이너 런타임]
+        R --> CA["서비스 A<br/>+ 라이브러리"]
+        R --> CB["서비스 B<br/>+ 라이브러리"]
+    end
+    subgraph VM["가상 머신 (VM)"]
+        direction BT
+        H1[서버] --> O1[호스트 OS]
+        O1 --> HV[하이퍼바이저]
+        HV --> G1[게스트 OS]
+        HV --> G2[게스트 OS]
+        G1 --> VA[서비스 A]
+        G2 --> VB[서비스 B]
+    end

@@ -1,0 +1,12 @@
+flowchart TB
+    subgraph T["권한을 나눈 방식"]
+        direction TB
+        U2["사용자"] -->|"본인 토큰으로 로그인"| W2["웹 UI<br/>외부에 열지 않는다"]
+        W2 -->|"그 사용자의 권한으로"| A2["API 서버"]
+    end
+    subgraph S["위험한 방식 (강의의 AS-IS)"]
+        direction TB
+        U1["아무나"] -->|"30000 포트<br/>로그인 건너뛰기"| W1["Dashboard"]
+        W1 -->|"cluster-admin 권한으로"| A1["API 서버"]
+    end
+    S ~~~ T

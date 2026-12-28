@@ -1,0 +1,5 @@
+flowchart LR
+    U[사용자] --> S["Service<br/>selector: app=hello"]
+    S --> P1["Pod<br/>app=hello ✅"]
+    S --> P2["Pod<br/>app=hello ✅"]
+    S -.-x P3["Pod<br/>app=other ❌"]

@@ -1,0 +1,5 @@
+flowchart TD
+    A["kube-apiserver<br/>Service, EndpointSlice"] -->|"변경을 알림"| K["kube-proxy"]
+    K -->|"규칙을 써 둔다"| R["커널의 규칙<br/>(iptables / nftables)<br/>10.103.9.116 → 20.111.156.7"]
+    C["요청하는 Pod"] ==>|"10.103.9.116"| R
+    R ==>|"20.111.156.7"| P["대상 Pod"]

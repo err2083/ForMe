@@ -1,0 +1,8 @@
+flowchart TD
+    A["Linux 6 서버<br/>서비스 A + OpenJDK 1.6"] -->|"이미지로 묶기"| I[["이미지"]]
+    I -->|"그대로 실행"| B
+    subgraph B["Linux 7 서버"]
+        B1["서비스 A<br/>OpenJDK 1.6"]
+        B2["서비스 B<br/>mongoDB 3.6"]
+        B3["서비스 C<br/>Node 10"]
+    end

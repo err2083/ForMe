@@ -1,0 +1,6 @@
+flowchart TB
+    CR["ClusterRole<br/>Pod 읽기 권한"]
+    CR --> RB["RoleBinding<br/>Namespace B에<br/>둔다"]
+    CR --> CRB["ClusterRoleBinding"]
+    RB --> B["Namespace B의<br/>Pod만"]
+    CRB --> ALL["모든<br/>Namespace의<br/>Pod"]

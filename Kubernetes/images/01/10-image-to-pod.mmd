@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant D as 개발자
+    participant H as Docker Hub
+    participant K as 쿠버네티스
+    participant N as 노드 (서버)
+    D->>H: 이미지 올리기 (push)
+    D->>K: Pod를 만들어 줘 (apply)
+    K->>N: 이 Pod를 실행해
+    N->>H: 이미지 받기 (pull)
+    H-->>N: tmkube/hello
+    N->>N: 컨테이너 실행

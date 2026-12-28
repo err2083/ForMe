@@ -1,0 +1,6 @@
+flowchart TB
+    D[Deployment] -->|"버전 교체"| RS[ReplicaSet]
+    RS -->|"개수 유지"| P1["Pod<br/>계속 실행"]
+    DS[DaemonSet] -->|"노드마다 하나"| P2["Pod<br/>계속 실행"]
+    CJ[CronJob] -->|"시간마다 생성"| J[Job]
+    J -->|"성공할 때까지"| P3["Pod<br/>끝나면 완료"]

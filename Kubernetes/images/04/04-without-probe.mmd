@@ -1,0 +1,6 @@
+flowchart TB
+    U["사용자 요청"] --> S["Service"]
+    S -->|"절반"| P1["Pod 1 (Running)<br/>앱 정상"]
+    S -->|"절반"| P2["Pod 2 (Running)<br/>앱은 아직 부팅 중"]
+    P1 --> O["정상 응답"]
+    P2 --> X["오류"]

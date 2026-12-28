@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant U as 사용자
+    participant A as apiserver
+    participant S as scheduler
+    participant K as kubelet<br/>(노드 1)
+    participant R as 런타임
+    Note over S,K: 미리 watch를 걸어 두었다
+    U->>A: Pod 만들어 줘
+    A->>A: etcd에 저장
+    A-->>S: 노드가 없는 새 Pod
+    S->>A: 노드 1로 정함
+    A->>A: etcd에 저장
+    A-->>K: 노드 1에 새 Pod
+    K->>R: 실행해 줘 (CRI)
+    R->>R: 네트워크 준비 (CNI)<br/>컨테이너 실행
+    K->>A: Running 보고

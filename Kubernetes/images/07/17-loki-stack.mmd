@@ -1,0 +1,8 @@
+flowchart TD
+    subgraph N["모든 노드"]
+        F["/var/log/pods/…"] --> AG["수집 에이전트 (DaemonSet)<br/>강의: Promtail<br/>지금: Alloy"]
+        CM["ConfigMap<br/>수집 설정"] -.-> AG
+    end
+    AG ==>|"로그 보내기 (push)"| LS["Service (ClusterIP)"] ==> L["Loki (StatefulSet)<br/>저장과 검색"]
+    U["사용자"] -->|"노드IP:30000"| GS["Service (NodePort)"] --> G["Grafana (Deployment)<br/>화면"]
+    G -->|"조회"| LS

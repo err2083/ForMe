@@ -1,0 +1,6 @@
+flowchart TB
+    subgraph K["쿠버네티스 클러스터"]
+        P["Pod<br/>external-db에<br/>접속"] --> S["Service external-db<br/>selector 없음"]
+        S --> E["EndpointSlice<br/>직접 적은 주소<br/>192.168.0.60:5432"]
+    end
+    E --> D[("클러스터 밖 DB<br/>192.168.0.60")]

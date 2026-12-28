@@ -1,0 +1,6 @@
+flowchart TB
+    D[Deployment] -->|"조금씩 줄인다 3 → 0"| R1["ReplicaSet v1"]
+    D -->|"조금씩 늘린다 0 → 3"| R2["ReplicaSet v2"]
+    R1 --> A1["Pod v1"]
+    R1 --> A2["Pod v1"]
+    R2 --> B1["Pod v2"]

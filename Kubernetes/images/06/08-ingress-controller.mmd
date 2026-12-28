@@ -1,0 +1,6 @@
+flowchart TB
+    DEV[개발자] -->|"규칙 등록"| ING["Ingress<br/>(규칙이 적힌 문서)"]
+    U[사용자] --> SVC["컨트롤러의 Service<br/>LoadBalancer<br/>또는 NodePort"]
+    SVC --> IC["Ingress Controller<br/>Pod<br/>(규칙대로 일하는<br/>프로그램)"]
+    ING -.->|"규칙을 읽어 감"| IC
+    IC -->|"요청 전달"| APP["앱의 Service와<br/>Pod"]

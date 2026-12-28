@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph RS["ReplicaSet: 새 이름"]
+        direction LR
+        A["app-9l3jg 💥"] -->|"다시 만들면"| B["app-blak4"]
+    end
+    subgraph SS["StatefulSet: 같은 이름"]
+        direction LR
+        C["db-2 💥"] -->|"다시 만들면"| D["db-2"]
+    end
+    RS ~~~ SS

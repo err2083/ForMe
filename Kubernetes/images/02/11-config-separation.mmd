@@ -1,0 +1,5 @@
+flowchart TB
+    I["이미지 하나<br/>설정값은 비워 둔다"] --> PD["개발 Pod<br/>SSH=False, User=dev"]
+    I --> PP["운영 Pod<br/>SSH=True, User=prod"]
+    CD["개발용<br/>ConfigMap + Secret"] --> PD
+    CP["운영용<br/>ConfigMap + Secret"] --> PP

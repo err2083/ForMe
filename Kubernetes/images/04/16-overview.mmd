@@ -1,0 +1,8 @@
+flowchart TB
+    A["Pod 생성"] --> B["스케줄러가<br/>노드를 고른다<br/>(requests,<br/>affinity, taint)"]
+    B --> C["초기화 컨테이너 실행"]
+    C --> D["앱 시작<br/>startupProbe로 부팅 확인"]
+    D --> E["요청을 받는다<br/>readinessProbe 통과"]
+    E -->|"앱이 멈췄다<br/>livenessProbe 실패"| R["컨테이너 재시작"]
+    R --> D
+    E -->|"노드 메모리 부족"| X["축출되어 Failed<br/>request를 넘긴 Pod부터"]

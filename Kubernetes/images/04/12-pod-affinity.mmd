@@ -1,0 +1,10 @@
+flowchart TB
+    S["새 server Pod<br/>web이 있는<br/>구역으로"]
+    subgraph Z1["a-team = 1"]
+        W["노드 1<br/>web Pod"]
+    end
+    subgraph Z2["a-team = 2"]
+        E["노드 2<br/>web 없음"]
+    end
+    S -->|"배정"| Z1
+    S -.->|"제외"| Z2

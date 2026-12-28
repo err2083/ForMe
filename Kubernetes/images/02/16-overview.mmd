@@ -1,0 +1,9 @@
+flowchart TB
+    U["사용자"] --> S
+    subgraph NS["Namespace"]
+        S["Service"] -->|"이름표로 찾기"| P["Pod"]
+        CM["ConfigMap<br/>Secret"] -->|"설정 넣기"| P
+        P --> PVC["PVC"]
+    end
+    PVC <--> PV[("PV<br/>Namespace 밖")]
+    P -->|"배치"| N["노드<br/>Namespace 밖"]

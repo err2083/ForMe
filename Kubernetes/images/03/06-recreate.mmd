@@ -1,0 +1,4 @@
+flowchart TB
+    A["v1 v1<br/>2개"] -->|"v1을 모두 끈다"| B["Pod 0개<br/>서비스 중단"]
+    B -->|"다 꺼지면 v2를 띄운다"| C["v2 v2<br/>2개"]
+    style B fill:#ffe0e0,stroke:#cc0000

@@ -1,0 +1,9 @@
+flowchart TB
+    U["클러스터 밖의 사용자"] -->|"노드 1의 30000"| N1
+    U -->|"노드 2의 30000"| N2
+    subgraph N1["노드 1"]
+        P1["Pod ✅<br/>사용자 IP가 그대로 보인다"]
+    end
+    subgraph N2["노드 2"]
+        X["Pod 없음 ❌<br/>요청이 버려진다"]
+    end

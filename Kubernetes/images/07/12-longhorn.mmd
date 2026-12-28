@@ -1,0 +1,8 @@
+flowchart TD
+    CS["CSI 플러그인"] -->|"볼륨 요청"| M["Longhorn Manager<br/>(노드마다 1개)"]
+    UI["Longhorn UI"] --> M
+    M -.->|"만들고 관리"| E
+    P["Pod (노드 1)"] ==>|"읽기, 쓰기"| E["Engine (노드 1)<br/>볼륨마다 1개"]
+    E ==> R1[("복제본<br/>노드 1")]
+    E ==> R2[("복제본<br/>노드 2")]
+    E ==> R3[("복제본<br/>노드 3")]

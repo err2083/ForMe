@@ -1,0 +1,12 @@
+flowchart TB
+    API["kube-apiserver<br/>PVC, VolumeAttachment"]
+    subgraph CT["컨트롤러 플러그인"]
+        SC["사이드카들<br/>provisioner<br/>attacher<br/>resizer<br/>snapshotter"] -->|CSI 호출| D1["벤더 드라이버"]
+    end
+    subgraph ND["노드 플러그인 (노드마다)"]
+        KL["kubelet"] -->|CSI 호출| D2["벤더 드라이버<br/>Pod에 마운트"]
+    end
+    API -->|"변경을 알림"| SC
+    API -->|"변경을 알림"| KL
+    D1 --> ST[("스토리지")]
+    D2 --> ST

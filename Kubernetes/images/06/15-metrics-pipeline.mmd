@@ -1,0 +1,8 @@
+flowchart BT
+    CA["cAdvisor<br/>(kubelet 안)"] --> K["노드마다 있는<br/>kubelet"]
+    K -->|"CPU, 메모리"| MS["Metrics Server"]
+    MS -->|"metrics.k8s.io"| API["API 서버"]
+    PR["Prometheus"] --> AD["어댑터"]
+    AD -->|"custom, external<br/>.metrics.k8s.io"| API
+    API -->|"15초마다 확인"| HPA["HPA 컨트롤러"]
+    API --> TOP["kubectl top"]

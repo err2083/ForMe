@@ -1,0 +1,6 @@
+flowchart TB
+    K["kubelet이 주기마다<br/>readinessProbe<br/>실행"] --> Q{"결과는?"}
+    Q -->|"성공"| T["Ready = True<br/>Service 대상에<br/>넣는다"]
+    Q -->|"연속 실패"| F["Ready = False<br/>Service 대상에서<br/>뺀다"]
+    T -->|"계속 검사"| K
+    F -->|"계속 검사<br/>컨테이너는 그대로"| K

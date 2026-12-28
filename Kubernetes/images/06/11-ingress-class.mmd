@@ -1,0 +1,3 @@
+flowchart TB
+    I1["Ingress 1<br/>ingressClassName: nginx"] --> C1["IngressClass<br/>nginx"] --> N["nginx 컨트롤러"]
+    I2["Ingress 2<br/>ingressClassName: kong"] --> C2["IngressClass<br/>kong"] --> K["Kong 컨트롤러"]

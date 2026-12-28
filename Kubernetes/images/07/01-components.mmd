@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph CP["컨트롤 플레인"]
+        E[("etcd<br/>상태 저장")]
+        S["kube-scheduler<br/>노드 고르기"]
+        C["controller-manager<br/>개수 맞추기"]
+        A["kube-apiserver<br/>모든 요청의 창구"]
+        E <--> A
+        S <--> A
+        C <--> A
+    end
+    subgraph N["노드 (서버마다)"]
+        K["kubelet<br/>Pod 실행 책임자"] --> R["컨테이너 런타임<br/>실제로 실행"]
+        P["kube-proxy<br/>Service 규칙"]
+    end
+    A <--> K
+    A <--> P

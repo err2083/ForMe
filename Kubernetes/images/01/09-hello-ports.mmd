@@ -1,0 +1,4 @@
+flowchart LR
+    U1[사용자] -->|8000| L["① Linux<br/>hello.js"]
+    U2[사용자] -->|8100| D1["② 호스트 포트"] -->|8000| D2["컨테이너<br/>hello.js"]
+    U3[사용자] -->|8200| S["③ Service"] -->|8000| P["Pod 속 컨테이너<br/>hello.js"]

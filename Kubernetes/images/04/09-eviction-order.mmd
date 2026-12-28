@@ -1,0 +1,5 @@
+flowchart TB
+    A["노드의 메모리가<br/>부족하다"] --> B{"request보다<br/>많이 쓰는가?"}
+    B -->|"예"| C["먼저 내보낸다<br/>BestEffort와<br/>초과한 Burstable"]
+    B -->|"아니오"| D["나중에 내보낸다<br/>Guaranteed와<br/>초과 안 한 Burstable"]
+    C --> E["이 안에서의 순서<br/>1. 낮은 우선순위<br/>2. 많이 초과한 양"]

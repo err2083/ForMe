@@ -1,0 +1,6 @@
+flowchart TB
+    U[사용자] --> I["Ingress"]
+    I -->|"/app"| S1["Service<br/>ver=v1"]
+    I -->|"/v2/app"| S2["Service<br/>ver=v2"]
+    S1 --> A["Pod v1 2개"]
+    S2 --> B["Pod v2 2개"]

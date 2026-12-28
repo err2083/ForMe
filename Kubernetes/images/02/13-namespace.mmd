@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph B["Namespace nm-2"]
+        S["Service svc-1<br/>nm=pod1을 찾는다"]
+        P2["Pod pod-1<br/>이름이 같아도 된다"]
+    end
+    subgraph A["Namespace nm-1"]
+        P1["Pod pod-1<br/>nm=pod1"]
+    end
+    S -.-x|"다른 Namespace의<br/>Pod는 못 고른다"| A
+    P2 -->|"IP로 통신은 된다<br/>(기본 설정)"| A

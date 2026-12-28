@@ -1,0 +1,10 @@
+flowchart TB
+    U["사람<br/>kubectl, 웹 UI"] --> A
+    P["Pod<br/>ServiceAccount"] --> A
+    subgraph API["API 서버"]
+        A["① 인증 Authentication<br/>누구인가?"] -->|"확인됨"| Z["② 인가 Authorization<br/>해도 되는가?"]
+        Z -->|"허용"| C["③ Admission Control<br/>내용이<br/>규칙에 맞는가?"]
+    end
+    A -->|"실패"| E1["401"]
+    Z -->|"권한 없음"| E2["403"]
+    C -->|"통과"| O["etcd에 저장"]

@@ -1,0 +1,5 @@
+flowchart TB
+    A["노드 배정"] -->|"PodScheduled = True"| B["네트워크와 볼륨 준비"]
+    B -->|"PodReadyToStartContainers = True"| C["초기화 컨테이너를<br/>차례로 실행"]
+    C -->|"Initialized = True"| D["앱 컨테이너 시작<br/>phase는 Running"]
+    D -->|"ContainersReady = True<br/>Ready = True"| E["Service가<br/>요청을 보낸다"]

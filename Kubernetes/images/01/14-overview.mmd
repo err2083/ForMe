@@ -1,0 +1,10 @@
+flowchart TB
+    U[사용자] -->|요청| S["Service<br/>이름표로 Pod 찾기"]
+    DEV[개발자] -->|"원하는 상태: v1 3개"| D[Deployment]
+    D --> R["ReplicaSet<br/>3개 유지"]
+    S -->|"요청을 나눠 보냄"| PODS
+    R -->|"개수를 관리"| PODS
+    subgraph PODS["Pod 3개"]
+        direction LR
+        P1["노드 1<br/>Pod, Pod"] ~~~ P2["노드 2<br/>Pod"]
+    end

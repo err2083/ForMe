@@ -1,0 +1,5 @@
+flowchart TB
+    P["Pod"] -->|"이름을 묻는다"| C{"클러스터 DNS<br/>cluster.local로<br/>끝나는 이름인가?"}
+    C -->|"예"| K["직접 답한다<br/>10.111.4.10"]
+    C -->|"아니요"| U["상위 DNS<br/>사내 DNS, 공용 DNS"]
+    U --> E["github.com 등<br/>바깥 이름을<br/>찾는다"]

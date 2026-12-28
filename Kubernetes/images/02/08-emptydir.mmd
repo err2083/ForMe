@@ -1,0 +1,5 @@
+flowchart TB
+    subgraph POD["Pod (지워지면 볼륨도 함께 삭제)"]
+        C1["컨테이너 1<br/>/mount1"] -->|"쓰기"| V[("emptyDir<br/>처음에는 빈 폴더")]
+        V -->|"읽기"| C2["컨테이너 2<br/>/mount2"]
+    end

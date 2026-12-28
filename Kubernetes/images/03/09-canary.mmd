@@ -1,0 +1,4 @@
+flowchart TB
+    U[사용자] --> S["Service<br/>selector: ty=app"]
+    S -->|"약 75%"| A["Deployment v1<br/>Pod 3개<br/>ty=app, ver=v1"]
+    S -->|"약 25%"| B["Deployment v2<br/>Pod 1개<br/>ty=app, ver=v2"]

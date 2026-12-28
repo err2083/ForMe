@@ -1,0 +1,5 @@
+flowchart TB
+    K["① 사용자 개인키<br/>client key"] --> R["② 인증 요청서 CSR<br/>이름 CN, 그룹 O"]
+    R --> S["③ 클러스터 CA가<br/>서명한다<br/>CA key + CA crt"]
+    S --> C["④ 사용자 인증서<br/>client crt"]
+    C --> A["⑤ API 서버 6443<br/>CA crt로<br/>서명을 확인"]

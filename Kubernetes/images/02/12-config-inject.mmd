@@ -1,0 +1,4 @@
+flowchart TB
+    K1["cm-dev<br/>SSH: False<br/>User: dev"] -->|"① envFrom"| E1["환경변수<br/>SSH, User"]
+    K2["cm-file<br/>file.txt: 내용"] -->|"② env"| E2["환경변수 file<br/>값 = 파일 내용"]
+    K2 -->|"③ 볼륨"| F["파일<br/>/mount/file.txt"]

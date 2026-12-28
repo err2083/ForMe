@@ -1,0 +1,10 @@
+flowchart TB
+    S["새 slave Pod<br/>master가 없는<br/>구역으로"]
+    subgraph Z1["b-team = 1"]
+        W["노드 3<br/>master 없음"]
+    end
+    subgraph Z2["b-team = 2"]
+        E["노드 4<br/>master Pod"]
+    end
+    S -->|"배정"| Z1
+    S -.->|"제외"| Z2

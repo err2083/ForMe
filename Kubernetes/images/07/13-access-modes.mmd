@@ -1,0 +1,12 @@
+flowchart TB
+    subgraph W["RWO: 한 노드에서만"]
+        direction TB
+        A["노드 1<br/>Pod, Pod"] --> V[("볼륨")]
+        C["노드 2<br/>Pod"] --x|"붙일 수 없음"| V
+    end
+    subgraph X["RWX: 여러 노드에서"]
+        direction TB
+        D["노드 1<br/>Pod, Pod"] --> Y[("볼륨")]
+        F["노드 2<br/>Pod"] --> Y
+    end
+    W ~~~ X

@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant K as kubelet
+    participant C as 컨테이너
+    K->>C: GET /health
+    C-->>K: 500 (1번째 실패)
+    Note over K,C: 10초 뒤
+    K->>C: GET /health
+    C-->>K: 500 (2번째 실패)
+    Note over K,C: 10초 뒤
+    K->>C: GET /health
+    C-->>K: 500 (3번째 실패)
+    K->>C: 종료시키고 다시 시작
+    Note over C: Pod는 그대로<br/>RESTARTS만 1 증가

@@ -1,0 +1,6 @@
+flowchart TB
+    IN["클러스터 안의<br/>다른 Pod"] -->|"10.16.36.22:8000"| POD
+    subgraph POD["Pod (IP 10.16.36.22)"]
+        direction TB
+        C1["컨테이너 1<br/>포트 8000"] -->|"localhost:8080"| C2["컨테이너 2<br/>포트 8080"]
+    end

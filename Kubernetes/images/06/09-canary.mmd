@@ -1,0 +1,6 @@
+flowchart TB
+    U["www.app.com<br/>요청"] --> Q{"Language: kr<br/>헤더가 있나?"}
+    Q -->|"있다: 모두"| V2["svc-v2<br/>새 버전"]
+    Q -->|"없다"| W{"비율로 나누기"}
+    W -->|"90%"| V1["svc-v1<br/>기존 버전"]
+    W -->|"10%"| V2

@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph C["③ 에이전트 사이드카"]
+        direction TB
+        C1["앱"] -->|파일| C2["사이드카<br/>에이전트"]
+    end
+    subgraph B["② 스트리밍 사이드카"]
+        direction TB
+        B1["앱"] -->|파일| B2["사이드카"]
+        B2 -->|stdout| B3["노드의 파일"]
+        B3 --> B4["노드 에이전트"]
+    end
+    subgraph A["① 노드 에이전트"]
+        direction TB
+        A1["앱"] -->|stdout| A2["노드의 파일"]
+        A2 --> A3["노드 에이전트"]
+    end
+    A --> S[("로그 저장소")]
+    B --> S
+    C --> S
