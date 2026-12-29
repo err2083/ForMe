@@ -100,7 +100,7 @@
 <div class="sub">그룹웨어 서비스 백엔드 개발·운영 (Java·Spring → Python·FastAPI)</div>
 <table class="tl">
   <tr><td class="d">2026. 7 ~ 현재</td><td class="t">그룹웨어 AI 에이전트 오픈·운영</td><td>외주 POC를 인수해 운영 가능한 수준으로 안정성을 높인 뒤 서비스 오픈·운영, 업무 자동화(ai-automation) 실행 구조 설계·구현</td></tr>
-  <tr><td class="d">2026. 11</td><td class="t">보안취약점 대응 TF</td><td>긴급 구성된 TF에 한 달간 참여, 그룹웨어 서버·PC 메신저 취약점 조치</td></tr>
+  <tr><td class="d">2026. 11</td><td class="t">보안취약점 대응 TF</td><td>긴급 구성된 TF에 한 달간 참여, 담당 이슈 약 70건 재현·수정·기존 기능 검증</td></tr>
   <tr><td class="d">2025. 6 ~ 2026. 6</td><td class="t">3.0 → 4.0 데이터 마이그레이션</td><td>클러스터 9개(약 20만 명) Airflow 이관 파이프라인·첨부 이관 개발, VPC(고객 전용 환경) 마이그레이션 개발 주도</td></tr>
   <tr><td class="d">2024. 7 ~ 2025. 6</td><td class="t">메일 스토어 신규 구축</td><td>C 기반 스토어를 Java·Spring으로 재구축, SQLite 트랜잭션·메일 수신 개발</td></tr>
   <tr><td class="d">2023. 11 ~ 2024. 6</td><td class="t">대형 고객사 성능 안정화</td><td>1만 명 고객사 부하 테스트·개선·장애 대응 단독 진행. 메신저(대화방 쿼리), 조직도(회사 단위 캐시), 근태 표시(조회 로직·변경 전파 방식) 구조 개선</td></tr>
@@ -176,9 +176,13 @@
 <section class="proj">
   <div class="proj-head"><div class="title">그룹웨어 보안취약점 대응 TF</div><div class="date">2026. 11</div></div>
   <dl class="meta">
-    <dt>역할·범위</dt><dd>긴급 구성된 TF에 한 달간 참여해 그룹웨어 서버와 PC 메신저 취약점 조치. 메신저 XMPP 로그인과 보안메일 방식 변경</dd>
+    <dt>역할·범위</dt><dd>긴급 구성된 TF에 한 달간 참여. 담당 이슈 약 70건을 재현하고 AI 도구를 활용해 수정</dd>
     <dt>기술</dt><dd>Java, Spring, Electron</dd>
   </dl>
+  <ul>
+    <li>보안 조치와 기존 기능을 나눠 검증. 보안 조치는 자동 테스트로, 기존 기능은 이슈마다 치명적인 1~2개만 직접 확인하고 나머지는 자동 테스트로 확인</li>
+    <li>로컬 → 개발 환경에서 확인하고, 사내 그룹웨어에 먼저 배포한 뒤 고객사에 순차 반영</li>
+  </ul>
 </section>
 
 <!-- 2. 마이그레이션 -->

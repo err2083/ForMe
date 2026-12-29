@@ -4,7 +4,7 @@
 
 | 파일 | 역할 |
 |---|---|
-| `build_portfolio.py` | 포트폴리오 원본. python-pptx 로 23장 PPTX 생성 (1920×1080, 흰 배경 + 파란 포인트, Helvetica Neue) |
+| `build_portfolio.py` | 포트폴리오 원본. python-pptx 로 24장 PPTX 생성 (1920×1080, 흰 배경 + 파란 포인트, Helvetica Neue) |
 | `resume.html` | 이력서 원본. A4, 헤드리스 Chrome 으로 PDF 인쇄 |
 | `build.sh` | 위 둘을 빌드해 `TechnicalInterview/` 에 결과 저장 |
 
